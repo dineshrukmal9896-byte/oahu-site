@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Things To Do In Oahu Hawaii | Best Tours & Tickets (2026)</title>
+  <meta name="description" content="Book the top 24 highest-rated tours and activities in Oahu, Hawaii. Live Honolulu time, weather, and curated Viator tour picks." />
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --accent: #c8401e;
+      --accent-hover: #a83316;
+      --text: #111111;
+      --muted: #555555;
+      --border: #e2e2e2;
+      --green: #00aa6c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      background: #f6f3ee;
+      border-bottom: 1.5px solid #222222;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-logo { width: 40px; height: 40px; flex-shrink: 0; }
+    .brand-text strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.1; }
+    .brand-text span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    /* Compact Time & Weather Strip */
+    .info-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .info-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .info-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .live-time, .weather-temp { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .info-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    /* Main Tours Section */
+    .section { max-width: 1220px; margin: 0 auto; padding: 32px 20px 60px; }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 22px;
+      gap: 12px;
+    }
+    .section-header h1 { font-size: clamp(24px, 3vw, 32px); font-weight: 900; letter-spacing: -0.02em; }
+    .section-header a {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    /* 3-Column Viator-Style Grid */
+    .tours-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .tour-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .tour-card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+    .card-img-wrap { position: relative; height: 220px; overflow: hidden; background: #e5e5e5; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #fbe4e0;
+      color: #b42318;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+    .badge-pill.pick { background: #047857; color: #ffffff; }
+    .heart-icon {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,0.45));
+    }
+    .dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+    }
+    .dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); }
+    .dots span.active { background: #ffffff; }
+
+    .card-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-size: 17px; font-weight: 700; line-height: 1.3; color: #111111; margin-bottom: 8px; }
+    .card-meta { font-size: 13px; color: #555555; line-height: 1.4; margin-bottom: 16px; }
+    .card-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .rating { display: flex; align-items: center; gap: 5px; font-size: 14px; color: #111111; }
+    .rating strong { font-weight: 700; }
+    .price { font-size: 13px; color: #555555; white-space: nowrap; }
+    .price strong { font-size: 18px; color: #111111; font-weight: 800; }
+    .price del { color: #777777; font-size: 13px; margin-right: 3px; }
+    .price .sale { color: #b42318; }
+
+    /* Footer with 5 Required Links */
+    footer {
+      border-top: 1.5px solid #222222;
+      background: #efeae2;
+      padding: 32px 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: #111111;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+    .footer-disclosure {
+      border-top: 1px solid #d8d1c7;
+      padding-top: 14px;
+      font-size: 12px;
+      line-height: 1.55;
+      max-width: 900px;
+    }
+
+    @media (max-width: 960px) { .tours-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) {
+      .tours-grid { grid-template-columns: 1fr; }
+      .brand-text strong { font-size: 14px; }
+      .info-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Oahu Logo">
+          <circle cx="24" cy="24" r="23" fill="#111111"/>
+          <circle cx="24" cy="19" r="7" fill="#c8401e"/>
+          <path d="M9 29C13 25 18 25 22 29C26 33 31 33 35 29C37 27 38.5 26 39 26" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M12 35C15.5 32 19.5 32 23 35C26.5 38 30.5 38 34 35C35.5 33.8 36.5 33 37 33" stroke="#f6f3ee" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+        <div class="brand-text">
+          <strong>Things To Do In Oahu Hawaii</strong>
+          <span>The Independent Tour Guide</span>
+        </div>
+      </a>
+      <a href="https://www.viator.com/Oahu/d672-ttd" target="_blank" rel="nofollow sponsored" class="nav-cta">All Tours →</a>
+    </div>
+  </header>
+
+  <!-- Compact Time & Weather Strip -->
+  <section class="info-strip">
+    <div class="info-inner">
+      <div>
+        <div class="info-badge">Time in Honolulu</div>
+        <div>
+          <span class="live-time" id="honolulu-time">--:--:--</span>
+          <span class="info-sub" id="honolulu-date">Loading...</span>
+        </div>
+      </div>
+      <div>
+        <div class="info-badge">Weather in Oahu</div>
+        <div>
+          <span class="weather-temp">☀️ 79°F</span>
+          <span class="info-sub">Partly sunny · Trade wind 10 mph</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tours Grid (3 per row, 24 Tours) -->
+  <main class="section">
+    <div class="section-eyebrow">Top Rated on Viator · Checked Dec 2026</div>
+    <div class="section-header">
+      <h1>Best Oahu tours & tickets to book now.</h1>
+      <a href="https://www.viator.com/Oahu/d672-ttd" target="_blank" rel="nofollow sponsored">Browse all tours →</a>
+    </div>
+
+    <div class="tours-grid" id="tours-container"></div>
+  </main>
+
+  <!-- Footer with 5 Required Pages -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <strong>Things To Do In Oahu Hawaii</strong> © 2026
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#top">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="disclosure.html">Affiliate Disclosure</a>
+        </nav>
+      </div>
+      <div class="footer-disclosure">
+        <strong>Affiliate Disclosure:</strong> This website is an independent travel guide and is not affiliated with any official government tourism board or tour operator. Some links on this site are affiliate links (such as Viator). If you book a tour through them, we may earn a small commission at no extra cost to you.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function updateHonoluluTime() {
+      const now = new Date();
+      const timeOpts = { timeZone: 'Pacific/Honolulu', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+      const dateOpts = { timeZone: 'Pacific/Honolulu', weekday: 'short', month: 'short', day: 'numeric' };
+      document.getElementById('honolulu-time').textContent = new Intl.DateTimeFormat('en-US', timeOpts).format(now);
+      document.getElementById('honolulu-date').textContent = ' · ' + new Intl.DateTimeFormat('en-US', dateOpts).format(now);
+    }
+    updateHonoluluTime();
+    setInterval(updateHonoluluTime, 1000);
+
+    const tours = [
+      { title: "Oahu: Full or Half Day Grand Circle Island Tour", rating: "5.0", reviews: "20,322", duration: "6 hours 30 minutes to 9 hours", cancel: "Free Cancellation", price: "$100", oldPrice: "", badge: "Offers Available", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/32/18/02/56/caption.jpg?w=800&h=600&s=1", link: "YOUR_VIATOR_LINK_1" },
+      { title: "Oahu: Grand Tour Around Island with Snorkeling", rating: "4.8", reviews: "11,621", duration: "8 to 10 hours", cancel: "Free Cancellation", price: "$89", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8b/9a/caption.jpg?w=800&h=600&s=1", link: "YOUR_VIATOR_LINK_2" },
+      { title: "Salute to Pearl Harbor Tour", rating: "4.7", reviews: "9,131", duration: "5 hours", cancel: "Free Cancellation", price: "$59", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/aa/49/caption.jpg?w=800&h=600&s=1", link: "YOUR_VIATOR_LINK_3" },
+      { title: "Parasailing Experience in Waikiki, HI", rating: "4.9", reviews: "9,013", duration: "1 hour", cancel: "Free Cancellation", price: "$44", oldPrice: "", badge: "Offers Available", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8b/b8/caption.jpg?w=800&h=600&s=1", link: "YOUR_VIATOR_LINK_4" },
+      { title: "Majestic Circle Island Tour with Waimea Falls and Byodo Inn Oahu", rating: "4.9", reviews: "8,491", duration: "9 hours", cancel: "Free Cancellation", price: "$186", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/c8/15/caption.jpg?w=800&h=600&s=1", link: "YOUR_VIATOR_LINK_5" },
+      { title: "Pearl Harbor Remembered Tour", rating: "4.9", reviews: "6,584", duration: "7 hours", cancel: "Free Cancellation", price: "$150", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8c/f8/caption.jpg?w=800&h=600&s=1", link: "YOUR_VIATOR_LINK_6" },
+      { title: "Pearl Harbor USS Arizona Memorial", rating: "4.5", reviews: "6,509", duration: "4 hours", cancel: "Free Cancellation", price: "$55", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/ab/6a/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_7" },
+      { title: "Oahu Circle Island Snorkeling Tour: Dole, Pali Lookout & More", rating: "4.6", reviews: "6,241", duration: "10 to 12 hours", cancel: "Free Cancellation", price: "$118", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/9b/10/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_8" },
+      { title: "Pearl Harbor City Tour", rating: "4.9", reviews: "5,324", duration: "5 hours", cancel: "Free Cancellation", price: "$72", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/ca/49/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_9" },
+      { title: "Oahu Small-Group Circle Island Tour with Turtle Snorkeling", rating: "4.9", reviews: "5,276", duration: "8 hours", cancel: "Free Cancellation", price: "$149", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/32/69/70/fc/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_10" },
+      { title: "Waikiki Trolley Hop-On Hop-Off Tour of Honolulu", rating: "4.7", reviews: "5,174", duration: "1 hour 50 minutes", cancel: "", price: "$22", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/bd/ce/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_11" },
+      { title: "Waikiki Turtle Canyon Guided Snorkel: Turtle Guarantee", rating: "4.8", reviews: "5,159", duration: "2 hours", cancel: "Free Cancellation", price: "$63", oldPrice: "$79", badge: "Special Offer", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/b1/ab/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_12" },
+      { title: "Pearl Harbor, USS Arizona Memorial & Honolulu Deluxe Coach Tour", rating: "4.9", reviews: "5,075", duration: "5 to 9 hours", cancel: "Free Cancellation", price: "$59", oldPrice: "$94", badge: "Special Offer", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/bd/4d/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_13" },
+      { title: "Waikiki Trolley Ocean View Blue Line", rating: "4.9", reviews: "5,040", duration: "1 hour 50 minutes", cancel: "", price: "$35", oldPrice: "", badge: "Traveler Pick", badgeClass: "pick", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8a/8a/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_14" },
+      { title: "Oahu Circle Island Tour with Waimea Valley Waterfall", rating: "4.8", reviews: "4,532", duration: "9 hours", cancel: "Free Cancellation", price: "$154", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c4/e7/a6/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_15" },
+      { title: "Hidden Gems of Oahu Circle Island Tour with Byodo In Temple", rating: "4.9", reviews: "4,465", duration: "9 hours", cancel: "Free Cancellation", price: "$159", oldPrice: "", badge: "Traveler Pick", badgeClass: "pick", img: "https://media.tacdn.com/media/attractions-splice-spp-360x240/10/30/d2/36.jpg", link: "YOUR_VIATOR_LINK_16" },
+      { title: "Waikiki Turtle Canyon Snorkel Adventure on Oahu", rating: "4.9", reviews: "4,155", duration: "2 hours", cancel: "Free Cancellation", price: "$71", oldPrice: "$89", badge: "Special Offer", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/c3/9a/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_17" },
+      { title: "Oahu: Mauka Warriors Luau Honoring Polynesia's Forgotten History", rating: "4.8", reviews: "4,047", duration: "4 hours", cancel: "Free Cancellation", price: "$154", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/32/e6/0c/72/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_18" },
+      { title: "Toa Luau at Waimea Valley, Oahu", rating: "4.9", reviews: "3,885", duration: "3 hours", cancel: "Free Cancellation", price: "$145", oldPrice: "", badge: "Likely to Sell Out", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/7d/60/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_19" },
+      { title: "Oahu's North Shore: 8-Line Zipline Adventure", rating: "5.0", reviews: "3,824", duration: "2 hours 30 minutes", cancel: "Free Cancellation", price: "$204", oldPrice: "", badge: "Likely to Sell Out", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2f/ee/e9/39/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_20" },
+      { title: "Oahu: The Magical Mystery Show! at Hilton Waikiki Beach Hotel", rating: "4.9", reviews: "3,750", duration: "2 hours", cancel: "Free Cancellation", price: "$109", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c4/ee/7d/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_21" },
+      { title: "Beginner Scuba No Certification/Swimming Needed + Free Videos", rating: "4.9", reviews: "3,709", duration: "1 hour 30 minutes", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/ae/d8/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_22" },
+      { title: "Oahu: North Shore Tour with Waimea Waterfall", rating: "4.9", reviews: "3,691", duration: "8 hours", cancel: "Free Cancellation", price: "$154", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c3/b3/a5/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_23" },
+      { title: "Oahu Shark Dive on the North Shore", rating: "4.8", reviews: "3,285", duration: "1 hour 30 minutes", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/9e/1f/caption.jpg?w=400&h=300&s=1", link: "YOUR_VIATOR_LINK_24" }
+    ];
+
+    const container = document.getElementById('tours-container');
+    container.innerHTML = tours.map(t => `
+      <a class="tour-card" href="${t.link}" target="_blank" rel="nofollow sponsored">
+        <div class="card-img-wrap">
+          <img src="${t.img}" alt="${t.title}" loading="lazy">
+          ${t.badge ? `<span class="badge-pill ${t.badgeClass}">${t.badge}</span>` : ''}
+          <span class="heart-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </span>
+          <div class="dots" aria-hidden="true">
+            <span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">${t.title}</h2>
+          <div class="card-meta">${t.duration}${t.cancel ? ` • ${t.cancel}` : ''}</div>
+          <div class="card-bottom">
+            <div class="rating">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#00aa6c" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <strong>${t.rating} (${t.reviews})</strong>
+            </div>
+            <div class="price">from ${t.oldPrice ? `<del>${t.oldPrice}</del><strong class="sale">${t.price}</strong>` : `<strong>${t.price}</strong>`}</div>
+          </div>
+        </div>
+      </a>
+    `).join('');
+  </script>
+</body>
+</html>
