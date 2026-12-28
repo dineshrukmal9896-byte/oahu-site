@@ -179,136 +179,219 @@
       margin: 0 auto;
     }
 
-    /* Fun Ticket-Stub Car Rental Banner */
-    .car-ticket {
+    /* Dual Animated Car Rental Ticket Grid */
+    .ticket-pair-grid {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .deal-ticket {
       background: #ffffff;
       border: 2px solid #222222;
-      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
       position: relative;
       overflow: hidden;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .car-ticket-left {
-      padding: 22px 26px 18px;
-      background: linear-gradient(135deg, #fffaf2 0%, #f3efe8 100%);
+    .deal-ticket:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.13);
+    }
+
+    /* Animated Cartoon Car Stage */
+    .deal-stage {
       position: relative;
+      height: 132px;
+      background: linear-gradient(180deg, #fffaf2 0%, #efe9df 72%, #2d2d2d 72%, #222222 100%);
+      border-bottom: 1.5px solid #222222;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .deal-pill {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: #e3f3ec;
+      color: var(--green);
+      border: 1px solid #b7dccb;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    .deal-source-ribbon {
+      position: absolute;
+      top: 10px;
+      right: 0;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px 4px 14px;
+      clip-path: polygon(8px 0%, 100% 0%, 100% 100%, 8px 100%, 0% 50%);
+      z-index: 2;
+    }
+    .deal-source-ribbon.trip { background: var(--navy); }
+
+    .road-dashes {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      width: 200%;
+      height: 3.5px;
+      background: repeating-linear-gradient(
+        to right,
+        #f6f3ee 0px,
+        #f6f3ee 22px,
+        transparent 22px,
+        transparent 44px
+      );
+      opacity: 0.9;
+    }
+    .deal-ticket:hover .road-dashes {
+      animation: roadMove 0.55s linear infinite;
+    }
+    @keyframes roadMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-44px); }
+    }
+
+    .car-anim-wrap {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      transition: transform 0.3s ease;
+    }
+    .deal-ticket:hover .car-anim-wrap {
+      transform: translateX(12px);
+      animation: carBounce 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes carBounce {
+      from { transform: translateX(12px) translateY(0px); }
+      to { transform: translateX(12px) translateY(-3px); }
+    }
+
+    /* Ticket Body */
+    .deal-body {
+      padding: 18px 20px 14px;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .car-ticket-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 10.5px;
-      font-weight: 900;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .car-ticket-title {
-      font-size: clamp(20px, 2.5vw, 25px);
+    .deal-title {
+      font-size: 20px;
       font-weight: 900;
       color: #111111;
       line-height: 1.2;
-      margin: 4px 0 6px;
     }
-    .car-ticket-sub {
-      font-size: 13.5px;
-      color: #444444;
-      max-width: 600px;
-      line-height: 1.45;
+    .deal-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .deal-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 8px 0;
+      border-top: 1px solid #e2dcd3;
+      border-bottom: 1px solid #e2dcd3;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #222222;
+    }
+    .deal-perks {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 12.5px;
+      color: #333333;
+    }
+    .deal-perks li {
+      position: relative;
+      padding-left: 17px;
+    }
+    .deal-perks li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      font-weight: 900;
     }
 
-    /* Cartoon Cars Road Strip */
-    .car-road {
+    /* Ticket Perforation */
+    .deal-perf {
       position: relative;
-      padding-top: 8px;
-      border-bottom: 3px dashed #333333;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      gap: 10px;
-      overflow: hidden;
+      border-top: 1.5px dashed #c0b8ac;
+      margin-top: 4px;
     }
-    .car-road svg {
-      height: 44px;
-      width: auto;
-      display: block;
-      margin-bottom: -2px;
-      transition: transform 0.25s ease;
-    }
-    .car-ticket:hover .car-road svg:nth-child(odd) {
-      transform: translateY(-3px);
-    }
-    .car-ticket:hover .car-road svg:nth-child(even) {
-      transform: translateY(-2px);
-    }
-
-    /* Ticket Stub Right Side */
-    .car-ticket-right {
-      width: 240px;
-      background: var(--navy);
-      color: #ffffff;
-      padding: 22px 20px;
-      border-left: 2px dashed #c8d3dc;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      position: relative;
-      gap: 8px;
-    }
-    .car-ticket-right::before,
-    .car-ticket-right::after {
+    .deal-perf::before,
+    .deal-perf::after {
       content: "";
       position: absolute;
-      left: -10px;
-      width: 18px;
-      height: 18px;
+      top: -9px;
+      width: 16px;
+      height: 16px;
       background: var(--bg);
       border: 2px solid #222222;
       border-radius: 50%;
     }
-    .car-ticket-right::before { top: -10px; border-top-color: transparent; border-left-color: transparent; transform: rotate(45deg); }
-    .car-ticket-right::after { bottom: -10px; border-bottom-color: transparent; border-right-color: transparent; transform: rotate(45deg); }
+    .deal-perf::before { left: -9px; border-left-color: transparent; border-bottom-color: transparent; transform: rotate(45deg); }
+    .deal-perf::after { right: -9px; border-right-color: transparent; border-top-color: transparent; transform: rotate(45deg); }
 
-    .car-ticket-badge {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px 10px;
-      border-radius: 999px;
-      color: #f3c6a5;
+    /* Ticket Footer */
+    .deal-footer {
+      background: var(--green);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .car-ticket-btn {
+    .deal-footer.trip { background: var(--navy); }
+    .deal-via-text {
+      font-size: 12px;
+      color: #e6f4ee;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .deal-footer.trip .deal-via-text { color: #cfe0ee; }
+    .deal-via-text strong {
       display: block;
-      width: 100%;
+      font-size: 14px;
+      color: #ffffff;
+    }
+    .deal-btn {
       background: var(--accent);
       color: #ffffff;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
-      padding: 12px 14px;
+      padding: 10px 16px;
       border-radius: 4px;
+      white-space: nowrap;
       transition: background 0.2s, transform 0.15s;
     }
-    .car-ticket-btn:hover {
+    .deal-btn:hover {
       background: var(--accent-hover);
       transform: scale(1.03);
     }
-    .car-via {
-      font-size: 11px;
-      color: #cfe0ee;
-      font-weight: 600;
-    }
-    .car-via strong { color: #ffffff; }
 
     /* Content Sections */
     .panel {
@@ -453,16 +536,9 @@
     }
 
     @media (max-width: 780px) {
-      .car-ticket { grid-template-columns: 1fr; }
-      .car-ticket-right {
-        width: 100%;
-        border-left: none;
-        border-top: 2px dashed #c8d3dc;
-      }
-      .car-ticket-right::before,
-      .car-ticket-right::after { display: none; }
-      .two-col, .faq-grid { grid-template-columns: 1fr; }
+      .ticket-pair-grid, .two-col, .faq-grid { grid-template-columns: 1fr; }
       .nav-links a:not(.nav-cta) { display: none; }
+      .deal-perks { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -497,69 +573,109 @@
       </p>
     </div>
 
-    <!-- Top Ticket Banner: All Oahu Rental Cars -->
-    <section class="car-ticket" aria-label="Compare Oahu rental car prices">
-      <div class="car-ticket-left">
-        <div>
-          <div class="car-ticket-eyebrow">Oahu Road Trip Pass • HNL & Waikiki</div>
-          <h2 class="car-ticket-title">Compare All Oahu Rental Cars in One Place</h2>
-          <p class="car-ticket-sub">
-            Economy sedans, beach-ready SUVs, convertibles & family minivans — compare live prices and free cancellation options side by side.
-          </p>
+    <!-- TOP 2 TICKETS: DiscoverCars.com + Trip.com -->
+    <div class="ticket-pair-grid">
+      <!-- Ticket 1: DiscoverCars.com -->
+      <article class="deal-ticket" aria-label="Compare Oahu rental cars on DiscoverCars.com">
+        <div class="deal-stage">
+          <span class="deal-pill">Compare 50+ Suppliers</span>
+          <span class="deal-source-ribbon">DiscoverCars.com</span>
+          <div class="road-dashes"></div>
+          <div class="car-anim-wrap" aria-hidden="true">
+            <!-- Compact Red Car -->
+            <svg width="92" height="48" viewBox="0 0 90 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 28L20 14H56L68 28H12Z" fill="#e65132" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="6" y="25" width="76" height="14" rx="5" fill="#c8401e" stroke="#222" stroke-width="2.5"/>
+              <path d="M24 17H40V25H18L24 17Z" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <path d="M44 17H54L61 25H44V17Z" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <circle cx="24" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="24" cy="39" r="3" fill="#fff"/>
+              <circle cx="64" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="64" cy="39" r="3" fill="#fff"/>
+            </svg>
+            <!-- Island SUV (Teal) -->
+            <svg width="102" height="50" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="10" width="58" height="20" rx="4" fill="#1d7a8a" stroke="#222" stroke-width="2.5"/>
+              <rect x="6" y="24" width="88" height="16" rx="5" fill="#0f5a66" stroke="#222" stroke-width="2.5"/>
+              <rect x="20" y="14" width="22" height="11" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <rect x="46" y="14" width="20" height="11" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <rect x="18" y="6" width="44" height="4" rx="2" fill="#f5b301" stroke="#222" stroke-width="1.5"/>
+              <circle cx="26" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="26" cy="41" r="3" fill="#fff"/>
+              <circle cx="74" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="74" cy="41" r="3" fill="#fff"/>
+            </svg>
+          </div>
         </div>
-
-        <div class="car-road" aria-hidden="true">
-          <!-- Compact Red Car -->
-          <svg viewBox="0 0 90 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 28L20 14H56L68 28H12Z" fill="#e65132" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
-            <rect x="6" y="25" width="76" height="14" rx="5" fill="#c8401e" stroke="#222" stroke-width="2.5"/>
-            <path d="M24 17H40V25H18L24 17Z" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <path d="M44 17H54L61 25H44V17Z" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <circle cx="24" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="24" cy="39" r="3" fill="#fff"/>
-            <circle cx="64" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="64" cy="39" r="3" fill="#fff"/>
-          </svg>
-
-          <!-- Island SUV (Teal) -->
-          <svg viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="14" y="10" width="58" height="20" rx="4" fill="#1d7a8a" stroke="#222" stroke-width="2.5"/>
-            <rect x="6" y="24" width="88" height="16" rx="5" fill="#0f5a66" stroke="#222" stroke-width="2.5"/>
-            <rect x="20" y="14" width="22" height="11" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <rect x="46" y="14" width="20" height="11" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <rect x="18" y="6" width="44" height="4" rx="2" fill="#f5b301" stroke="#222" stroke-width="1.5"/>
-            <circle cx="26" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="26" cy="41" r="3" fill="#fff"/>
-            <circle cx="74" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="74" cy="41" r="3" fill="#fff"/>
-          </svg>
-
-          <!-- Sunny Yellow Convertible -->
-          <svg viewBox="0 0 92 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M52 26L44 15" stroke="#222" stroke-width="3" stroke-linecap="round"/>
-            <path d="M8 26H82C84 26 86 28 86 30V39H6V29C6 27 7 26 8 26Z" fill="#f5b301" stroke="#222" stroke-width="2.5"/>
-            <path d="M22 26L28 19H38V26" fill="#fff" stroke="#222" stroke-width="2"/>
-            <circle cx="24" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="24" cy="39" r="3" fill="#fff"/>
-            <circle cx="68" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="68" cy="39" r="3" fill="#fff"/>
-          </svg>
-
-          <!-- Family Van (Cream/Orange) -->
-          <svg viewBox="0 0 104 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="10" width="84" height="30" rx="8" fill="#faf4e8" stroke="#222" stroke-width="2.5"/>
-            <path d="M6 27H90V36C90 38.2 88.2 40 86 40H10C7.8 40 6 38.2 6 36V27Z" fill="#e67e22" stroke="#222" stroke-width="2.5"/>
-            <rect x="14" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <rect x="38" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <rect x="62" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <circle cx="26" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="26" cy="41" r="3" fill="#fff"/>
-            <circle cx="72" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="72" cy="41" r="3" fill="#fff"/>
-          </svg>
+        <div class="deal-body">
+          <h2 class="deal-title">Economy, SUV & Full Coverage Deals</h2>
+          <p class="deal-sub">Honolulu Airport (HNL) & Waikiki pickup options</p>
+          <div class="deal-specs">
+            <span>⚙ Automatic</span>
+            <span>❄ A/C</span>
+            <span>🛫 In Terminal</span>
+            <span>🚗 All Brands</span>
+          </div>
+          <ul class="deal-perks">
+            <li>Free cancellation</li>
+            <li>Instant confirmation</li>
+            <li>Unlimited mileage</li>
+            <li>Full coverage options</li>
+          </ul>
         </div>
-      </div>
+        <div class="deal-perf"></div>
+        <div class="deal-footer">
+          <div class="deal-via-text">Live deals via<strong>DiscoverCars.com</strong></div>
+          <a href="REPLACE_WITH_DISCOVERCARS_LINK" target="_blank" rel="nofollow sponsored" class="deal-btn">Compare Prices →</a>
+        </div>
+      </article>
 
-      <div class="car-ticket-right">
-        <span class="car-ticket-badge">All Agencies</span>
-        <a href="https://us.trip.com/carhire/online/list?scountry=66&locale=en-US&curr=USD&fromPage=Home&pcity=757&pcityname=Honolulu&ptime=2027%2F01%2F01%2010%3A00&pcode=HNL&paddress=Honolulu%20International%20Airport&ptype=1&pcountryname=United%20States&ptimezone=&plat=21.318662&plon=-157.925402&rcity=757&rcityname=Honolulu&rtime=2027%2F01%2F31%2010%3A00&rcode=HNL&raddress=Honolulu%20International%20Airport&rtype=1&rcountryname=United%20States&rtimezone=&rlat=21.318662&rlon=-157.925402&age=30-60&channelid=14409" target="_blank" rel="nofollow sponsored" class="car-ticket-btn">
-          Compare Prices →
-        </a>
-        <div class="car-via">Live deals via <strong>Trip.com</strong></div>
-      </div>
-    </section>
+      <!-- Ticket 2: Trip.com -->
+      <article class="deal-ticket" aria-label="Compare Oahu rental cars on Trip.com">
+        <div class="deal-stage">
+          <span class="deal-pill">Instant Search</span>
+          <span class="deal-source-ribbon trip">Trip.com</span>
+          <div class="road-dashes"></div>
+          <div class="car-anim-wrap" aria-hidden="true">
+            <!-- Sunny Yellow Convertible -->
+            <svg width="94" height="48" viewBox="0 0 92 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M52 26L44 15" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+              <path d="M8 26H82C84 26 86 28 86 30V39H6V29C6 27 7 26 8 26Z" fill="#f5b301" stroke="#222" stroke-width="2.5"/>
+              <path d="M22 26L28 19H38V26" fill="#fff" stroke="#222" stroke-width="2"/>
+              <circle cx="24" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="24" cy="39" r="3" fill="#fff"/>
+              <circle cx="68" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="68" cy="39" r="3" fill="#fff"/>
+            </svg>
+            <!-- Family Van (Cream/Orange) -->
+            <svg width="104" height="50" viewBox="0 0 104 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="10" width="84" height="30" rx="8" fill="#faf4e8" stroke="#222" stroke-width="2.5"/>
+              <path d="M6 27H90V36C90 38.2 88.2 40 86 40H10C7.8 40 6 38.2 6 36V27Z" fill="#e67e22" stroke="#222" stroke-width="2.5"/>
+              <rect x="14" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <rect x="38" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <rect x="62" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <circle cx="26" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="26" cy="41" r="3" fill="#fff"/>
+              <circle cx="72" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="72" cy="41" r="3" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="deal-body">
+          <h2 class="deal-title">Convertible, Van & Airport Rates</h2>
+          <p class="deal-sub">Honolulu Airport (HNL) & island-wide agencies</p>
+          <div class="deal-specs">
+            <span>⚙ Automatic</span>
+            <span>❄ A/C</span>
+            <span>🛫 HNL Pickup</span>
+            <span>🧳 4–7 Seats</span>
+          </div>
+          <ul class="deal-perks">
+            <li>Free cancellation</li>
+            <li>Instant confirmation</li>
+            <li>Unlimited mileage</li>
+            <li>Transparent pricing</li>
+          </ul>
+        </div>
+        <div class="deal-perf"></div>
+        <div class="deal-footer trip">
+          <div class="deal-via-text">Live deals via<strong>Trip.com</strong></div>
+          <a href="https://us.trip.com/carhire/online/list?scountry=66&locale=en-US&curr=USD&fromPage=Home&pcity=757&pcityname=Honolulu&ptime=2027%2F01%2F01%2010%3A00&pcode=HNL&paddress=Honolulu%20International%20Airport&ptype=1&pcountryname=United%20States&ptimezone=&plat=21.318662&plon=-157.925402&rcity=757&rcityname=Honolulu&rtime=2027%2F01%2F31%2010%3A00&rcode=HNL&raddress=Honolulu%20International%20Airport&rtype=1&rcountryname=United%20States&rtimezone=&rlat=21.318662&rlon=-157.925402&age=30-60&channelid=14409" target="_blank" rel="nofollow sponsored" class="deal-btn">Compare Prices →</a>
+        </div>
+      </article>
+    </div>
 
     <!-- Do You Need a Car? -->
     <div class="two-col">
@@ -652,69 +768,93 @@
       </ul>
     </section>
 
-    <!-- Bottom Ticket Banner -->
-    <section class="car-ticket" aria-label="Check live Oahu rental car rates">
-      <div class="car-ticket-left">
-        <div>
-          <div class="car-ticket-eyebrow">Ready to Book? • Free Cancellation Options</div>
-          <h2 class="car-ticket-title">Check Live Oahu Rental Car Availability</h2>
-          <p class="car-ticket-sub">
-            Enter your travel dates to compare rates, pickup locations, and vehicle types across Honolulu Airport (HNL) and Waikiki.
-          </p>
+    <!-- BOTTOM 2 TICKETS: DiscoverCars.com + Trip.com -->
+    <div class="ticket-pair-grid">
+      <!-- Ticket 3: DiscoverCars.com -->
+      <article class="deal-ticket" aria-label="Check live Oahu rental car availability on DiscoverCars.com">
+        <div class="deal-stage">
+          <span class="deal-pill">Best Price Comparison</span>
+          <span class="deal-source-ribbon">DiscoverCars.com</span>
+          <div class="road-dashes"></div>
+          <div class="car-anim-wrap" aria-hidden="true">
+            <svg width="92" height="48" viewBox="0 0 90 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 28L20 14H56L68 28H12Z" fill="#e65132" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="6" y="25" width="76" height="14" rx="5" fill="#c8401e" stroke="#222" stroke-width="2.5"/>
+              <path d="M24 17H40V25H18L24 17Z" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <path d="M44 17H54L61 25H44V17Z" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <circle cx="24" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="24" cy="39" r="3" fill="#fff"/>
+              <circle cx="64" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="64" cy="39" r="3" fill="#fff"/>
+            </svg>
+            <svg width="102" height="50" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="10" width="58" height="20" rx="4" fill="#1d7a8a" stroke="#222" stroke-width="2.5"/>
+              <rect x="6" y="24" width="88" height="16" rx="5" fill="#0f5a66" stroke="#222" stroke-width="2.5"/>
+              <rect x="20" y="14" width="22" height="11" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <rect x="46" y="14" width="20" height="11" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <rect x="18" y="6" width="44" height="4" rx="2" fill="#f5b301" stroke="#222" stroke-width="1.5"/>
+              <circle cx="26" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="26" cy="41" r="3" fill="#fff"/>
+              <circle cx="74" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="74" cy="41" r="3" fill="#fff"/>
+            </svg>
+          </div>
         </div>
-
-        <div class="car-road" aria-hidden="true">
-          <!-- Compact Red Car -->
-          <svg viewBox="0 0 90 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 28L20 14H56L68 28H12Z" fill="#e65132" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
-            <rect x="6" y="25" width="76" height="14" rx="5" fill="#c8401e" stroke="#222" stroke-width="2.5"/>
-            <path d="M24 17H40V25H18L24 17Z" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <path d="M44 17H54L61 25H44V17Z" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <circle cx="24" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="24" cy="39" r="3" fill="#fff"/>
-            <circle cx="64" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="64" cy="39" r="3" fill="#fff"/>
-          </svg>
-
-          <!-- Island SUV (Teal) -->
-          <svg viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="14" y="10" width="58" height="20" rx="4" fill="#1d7a8a" stroke="#222" stroke-width="2.5"/>
-            <rect x="6" y="24" width="88" height="16" rx="5" fill="#0f5a66" stroke="#222" stroke-width="2.5"/>
-            <rect x="20" y="14" width="22" height="11" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <rect x="46" y="14" width="20" height="11" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <rect x="18" y="6" width="44" height="4" rx="2" fill="#f5b301" stroke="#222" stroke-width="1.5"/>
-            <circle cx="26" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="26" cy="41" r="3" fill="#fff"/>
-            <circle cx="74" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="74" cy="41" r="3" fill="#fff"/>
-          </svg>
-
-          <!-- Sunny Yellow Convertible -->
-          <svg viewBox="0 0 92 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M52 26L44 15" stroke="#222" stroke-width="3" stroke-linecap="round"/>
-            <path d="M8 26H82C84 26 86 28 86 30V39H6V29C6 27 7 26 8 26Z" fill="#f5b301" stroke="#222" stroke-width="2.5"/>
-            <path d="M22 26L28 19H38V26" fill="#fff" stroke="#222" stroke-width="2"/>
-            <circle cx="24" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="24" cy="39" r="3" fill="#fff"/>
-            <circle cx="68" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="68" cy="39" r="3" fill="#fff"/>
-          </svg>
-
-          <!-- Family Van (Cream/Orange) -->
-          <svg viewBox="0 0 104 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="10" width="84" height="30" rx="8" fill="#faf4e8" stroke="#222" stroke-width="2.5"/>
-            <path d="M6 27H90V36C90 38.2 88.2 40 86 40H10C7.8 40 6 38.2 6 36V27Z" fill="#e67e22" stroke="#222" stroke-width="2.5"/>
-            <rect x="14" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <rect x="38" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <rect x="62" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
-            <circle cx="26" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="26" cy="41" r="3" fill="#fff"/>
-            <circle cx="72" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="72" cy="41" r="3" fill="#fff"/>
-          </svg>
+        <div class="deal-body">
+          <h2 class="deal-title">Check Live Oahu Rental Rates</h2>
+          <p class="deal-sub">Enter your dates to compare HNL & Waikiki pickup</p>
+          <ul class="deal-perks">
+            <li>Free cancellation</li>
+            <li>Instant confirmation</li>
+            <li>No hidden fees</li>
+            <li>Top-rated suppliers</li>
+          </ul>
         </div>
-      </div>
+        <div class="deal-perf"></div>
+        <div class="deal-footer">
+          <div class="deal-via-text">Live deals via<strong>DiscoverCars.com</strong></div>
+          <a href="REPLACE_WITH_DISCOVERCARS_LINK" target="_blank" rel="nofollow sponsored" class="deal-btn">Search Oahu Cars →</a>
+        </div>
+      </article>
 
-      <div class="car-ticket-right">
-        <span class="car-ticket-badge">Instant Search</span>
-        <a href="https://us.trip.com/carhire/online/list?scountry=66&locale=en-US&curr=USD&fromPage=Home&pcity=757&pcityname=Honolulu&ptime=2027%2F01%2F01%2010%3A00&pcode=HNL&paddress=Honolulu%20International%20Airport&ptype=1&pcountryname=United%20States&ptimezone=&plat=21.318662&plon=-157.925402&rcity=757&rcityname=Honolulu&rtime=2027%2F01%2F31%2010%3A00&rcode=HNL&raddress=Honolulu%20International%20Airport&rtype=1&rcountryname=United%20States&rtimezone=&rlat=21.318662&rlon=-157.925402&age=30-60&channelid=14409" target="_blank" rel="nofollow sponsored" class="car-ticket-btn">
-          Search Oahu Cars →
-        </a>
-        <div class="car-via">Live deals via <strong>Trip.com</strong></div>
-      </div>
-    </section>
+      <!-- Ticket 4: Trip.com -->
+      <article class="deal-ticket" aria-label="Check live Oahu rental car availability on Trip.com">
+        <div class="deal-stage">
+          <span class="deal-pill">Ready to Book?</span>
+          <span class="deal-source-ribbon trip">Trip.com</span>
+          <div class="road-dashes"></div>
+          <div class="car-anim-wrap" aria-hidden="true">
+            <svg width="94" height="48" viewBox="0 0 92 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M52 26L44 15" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+              <path d="M8 26H82C84 26 86 28 86 30V39H6V29C6 27 7 26 8 26Z" fill="#f5b301" stroke="#222" stroke-width="2.5"/>
+              <path d="M22 26L28 19H38V26" fill="#fff" stroke="#222" stroke-width="2"/>
+              <circle cx="24" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="24" cy="39" r="3" fill="#fff"/>
+              <circle cx="68" cy="39" r="7" fill="#333" stroke="#222" stroke-width="2"/><circle cx="68" cy="39" r="3" fill="#fff"/>
+            </svg>
+            <svg width="104" height="50" viewBox="0 0 104 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="10" width="84" height="30" rx="8" fill="#faf4e8" stroke="#222" stroke-width="2.5"/>
+              <path d="M6 27H90V36C90 38.2 88.2 40 86 40H10C7.8 40 6 38.2 6 36V27Z" fill="#e67e22" stroke="#222" stroke-width="2.5"/>
+              <rect x="14" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <rect x="38" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <rect x="62" y="15" width="20" height="10" rx="2" fill="#d9f0ff" stroke="#222" stroke-width="2"/>
+              <circle cx="26" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="26" cy="41" r="3" fill="#fff"/>
+              <circle cx="72" cy="41" r="7.5" fill="#333" stroke="#222" stroke-width="2"/><circle cx="72" cy="41" r="3" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="deal-body">
+          <h2 class="deal-title">Check Live Oahu Rental Car Availability</h2>
+          <p class="deal-sub">Compare rates, pickup locations & vehicle types</p>
+          <ul class="deal-perks">
+            <li>Free cancellation</li>
+            <li>Instant confirmation</li>
+            <li>Flexible pickup</li>
+            <li>24/7 customer support</li>
+          </ul>
+        </div>
+        <div class="deal-perf"></div>
+        <div class="deal-footer trip">
+          <div class="deal-via-text">Live deals via<strong>Trip.com</strong></div>
+          <a href="https://us.trip.com/carhire/online/list?scountry=66&locale=en-US&curr=USD&fromPage=Home&pcity=757&pcityname=Honolulu&ptime=2027%2F01%2F01%2010%3A00&pcode=HNL&paddress=Honolulu%20International%20Airport&ptype=1&pcountryname=United%20States&ptimezone=&plat=21.318662&plon=-157.925402&rcity=757&rcityname=Honolulu&rtime=2027%2F01%2F31%2010%3A00&rcode=HNL&raddress=Honolulu%20International%20Airport&rtype=1&rcountryname=United%20States&rtimezone=&rlat=21.318662&rlon=-157.925402&age=30-60&channelid=14409" target="_blank" rel="nofollow sponsored" class="deal-btn">Search Oahu Cars →</a>
+        </div>
+      </article>
+    </div>
 
     <!-- FAQ Section -->
     <section id="faq">
