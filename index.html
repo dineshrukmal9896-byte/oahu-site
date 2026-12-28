@@ -33,12 +33,21 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    img, svg {
+      max-width: 100%;
     }
 
     /* Header / Navbar */
@@ -48,6 +57,7 @@
       position: sticky;
       top: 0;
       z-index: 200;
+      width: 100%;
     }
     .nav-inner {
       max-width: 1220px;
@@ -56,19 +66,36 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 14px;
+      position: relative;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--text);
-      flex-shrink: 0;
+      flex-shrink: 1;
+      min-width: 0;
     }
     .brand-logo { width: 38px; height: 38px; flex-shrink: 0; }
     .brand-text strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.1; }
     .brand-text span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+
+    /* Mobile Hamburger Button */
+    .menu-toggle {
+      display: none;
+      background: #ffffff;
+      color: #111111;
+      border: 1.5px solid #222222;
+      border-radius: 3px;
+      padding: 6px 11px;
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
     .nav-menu {
       display: flex;
@@ -170,7 +197,7 @@
       margin-bottom: 10px;
     }
     .hero h1 {
-      font-size: clamp(32px, 4.5vw, 52px);
+      font-size: clamp(30px, 4.5vw, 52px);
       font-weight: 900;
       line-height: 1.1;
       letter-spacing: -0.02em;
@@ -290,7 +317,12 @@
     }
 
     /* Main Tours Section */
-    .section { max-width: 1220px; margin: 0 auto; padding: 36px 20px 52px; }
+    .section {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 20px 52px;
+      overflow: hidden;
+    }
     .section-eyebrow {
       font-size: 11px;
       font-weight: 800;
@@ -357,7 +389,7 @@
     /* 3-Column Editorial Ticket Grid */
     .tours-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
       align-items: stretch;
       margin-top: 16px;
@@ -368,6 +400,8 @@
       display: flex;
       flex-direction: column;
       position: relative;
+      overflow: hidden;
+      min-width: 0;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .ticket-card:hover {
@@ -432,6 +466,7 @@
       font-size: 12.5px;
       color: #333333;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .ticket-stars {
       color: var(--star);
@@ -445,6 +480,7 @@
       line-height: 1.28;
       color: #111111;
       margin-bottom: 12px;
+      word-wrap: break-word;
     }
 
     /* 3-Column Spec Grid */
@@ -562,7 +598,7 @@
       align-items: center;
       gap: 10px;
     }
-    .ticket-price-wrap { line-height: 1.2; }
+    .ticket-price-wrap { line-height: 1.2; min-width: 0; }
     .ticket-price-line { font-size: 11px; color: #555555; font-weight: 700; }
     .ticket-price-line strong { font-size: 21px; color: #111111; font-weight: 900; margin: 0 2px; }
     .ticket-price-line del { color: #888888; font-size: 12px; margin-right: 3px; }
@@ -577,6 +613,7 @@
       font-weight: 800;
       padding: 10px 14px;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.2s;
     }
     .ticket-btn:hover { background: var(--accent-hover); }
@@ -590,7 +627,7 @@
     }
     .faq-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       margin-top: 18px;
     }
@@ -645,12 +682,63 @@
     }
 
     @media (max-width: 1024px) {
-      .tours-grid { grid-template-columns: repeat(2, 1fr); }
+      .tours-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .info-inner { grid-template-columns: 1fr 1fr; }
       .info-col:nth-child(3) { grid-column: 1 / -1; border-left: none; padding-left: 0; border-top: 1px solid #e2ddd5; padding-top: 14px; }
     }
-    @media (max-width: 780px) {
-      .nav-link { display: none; }
+    @media (max-width: 860px) {
+      .menu-toggle { display: block; }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #f6f3ee;
+        border-bottom: 1.5px solid #222222;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 20px 18px;
+        gap: 0;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      }
+      .nav-menu.open { display: flex; }
+      .nav-link {
+        padding: 11px 0;
+        border-bottom: 1px solid #ded7cc;
+        font-size: 15px;
+      }
+      .guides-dropdown {
+        border-bottom: 1px solid #ded7cc;
+        padding: 6px 0;
+      }
+      .guides-btn {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 15px;
+        padding: 6px 0;
+      }
+      .guides-menu {
+        position: static;
+        display: block;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        margin-top: 2px;
+        min-width: 0;
+      }
+      .guides-menu a {
+        padding: 8px 0 8px 14px;
+        border-bottom: none;
+        font-size: 14px;
+        color: #444444;
+      }
+      .nav-cta {
+        margin-top: 12px;
+        text-align: center;
+        padding: 12px 16px;
+        font-size: 14.5px;
+      }
       .editorial-intro { grid-template-columns: 1fr; gap: 16px; }
       .faq-grid { grid-template-columns: 1fr; }
     }
@@ -659,7 +747,10 @@
       .info-inner { grid-template-columns: 1fr; }
       .info-col + .info-col { border-left: none; padding-left: 0; border-top: 1px solid #e2ddd5; padding-top: 12px; }
       .brand-text strong { font-size: 14px; }
-      .hero-inner { padding: 54px 20px 58px; }
+      .brand-text span { font-size: 9px; }
+      .hero-inner { padding: 52px 20px 56px; }
+      .ticket-footer { flex-wrap: wrap; }
+      .ticket-btn { width: 100%; text-align: center; }
     }
   </style>
 </head>
@@ -681,7 +772,9 @@
         </div>
       </a>
 
-      <nav class="nav-menu" aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu(this)">☰</button>
+
+      <nav class="nav-menu" id="main-nav" aria-label="Main navigation">
         <a href="#tours" class="nav-link">Tours</a>
         <div class="guides-dropdown">
           <button class="guides-btn" type="button">Travel Guides ▾</button>
@@ -831,6 +924,25 @@
   </footer>
 
   <script>
+    function toggleMobileMenu(btn) {
+      const nav = document.getElementById('main-nav');
+      const isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+      btn.textContent = isOpen ? '✕' : '☰';
+    }
+
+    document.querySelectorAll('#main-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        const nav = document.getElementById('main-nav');
+        const btn = document.querySelector('.menu-toggle');
+        if (nav.classList.contains('open')) {
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.textContent = '☰';
+        }
+      });
+    });
+
     function updateHonoluluTime() {
       const now = new Date();
       const timeOpts = { timeZone: 'Pacific/Honolulu', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
@@ -841,7 +953,7 @@
     updateHonoluluTime();
     setInterval(updateHonoluluTime, 1000);
 
-    // 12 GetYourGuide Tours (Replace REPLACE_WITH_GYG_LINK_1..12 with your GetYourGuide affiliate links)
+    // 12 GetYourGuide Tours
     const gygTours = [
       { title: "Shark Cage Dive on the North Shore", cat: "HALEIWA", rating: "4.8", reviews: "1,845", duration: "1.5 hours", start: "Haleiwa", group: "Small group", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "Top Pick", badgeClass: "pick", bestFor: "Bucket-list North Shore shark encounter", loved: ["Safe cage-diving experience", "Small-group boat trip"], watch: ["Open-ocean boat ride", "Bring a towel & dry clothes"], img: "https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=1210%2Cdpr=1/tour_img/655c85885e1d5de4.jpeg", link: "https://www.getyourguide.com/oahu-l4966/half-day-oahu-shark-dive-t7037/?partner_id=8LWKZUY&utm_medium=online_publisher" },
       { title: "Mauka Warriors Luau Cultural Experience with Dinner", cat: "HONOLULU", rating: "4.6", reviews: "763", duration: "4 hours", start: "Pickup available", group: "Evening show", cancel: "Free Cancellation", price: "$146", oldPrice: "", badge: "", badgeClass: "", bestFor: "Cultural storytelling, dinner & fire dancing", loved: ["High-energy Polynesian show", "Dinner & pickup options available"], watch: ["Allow travel time from Waikiki", "Book ahead for weekends"], img: "https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=1210%2Cdpr=1/tour_img/db6cb394d3e522a3c91d2b295871d4c579b2fe6f9df478a082fabb4e2273b62d.png", link: "https://www.getyourguide.com/waipahu-l159251/oahu-mauka-warriors-luau-t467716/?partner_id=8LWKZUY&utm_medium=online_publisher" },
