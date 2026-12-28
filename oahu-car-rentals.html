@@ -257,8 +257,6 @@
         transparent 44px
       );
       opacity: 0.9;
-    }
-    .deal-ticket:hover .road-dashes {
       animation: roadMove 0.55s linear infinite;
     }
     @keyframes roadMove {
@@ -273,15 +271,11 @@
       display: flex;
       align-items: flex-end;
       gap: 14px;
-      transition: transform 0.3s ease;
-    }
-    .deal-ticket:hover .car-anim-wrap {
-      transform: translateX(12px);
       animation: carBounce 0.45s ease-in-out infinite alternate;
     }
     @keyframes carBounce {
-      from { transform: translateX(12px) translateY(0px); }
-      to { transform: translateX(12px) translateY(-3px); }
+      from { transform: translateY(0px); }
+      to { transform: translateY(-3px); }
     }
 
     /* Ticket Body */
