@@ -6,18 +6,20 @@
   <title>Things To Do In Oahu Hawaii | Best Tours & Tickets (2027)</title>
   <meta name="description" content="Discover the top 25 best things to do in Oahu, Hawaii. Compare top-rated snorkeling, Pearl Harbor, North Shore & sunset tours with easy online booking." />
   <link rel="icon" type="image/png" href="favicon.png">
-  <!-- Open Graph / Social Media Preview (WhatsApp, Facebook, etc.) -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://thingstodoinoahuhawaii.com/" />
-<meta property="og:title" content="The Best Things to Do in Oahu, Hawaii | Top Tours & Tickets" />
-<meta property="og:description" content="Book the top 24 highest-rated tours and activities in Oahu, Hawaii — snorkeling, Pearl Harbor, North Shore & island experiences." />
-<meta property="og:image" content="https://thingstodoinoahuhawaii.com/og-image.jpg" />
 
-<!-- Twitter / X Preview -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="The Best Things to Do in Oahu, Hawaii | Top Tours & Tickets" />
-<meta name="twitter:description" content="Book the top 24 highest-rated tours and activities in Oahu, Hawaii — snorkeling, Pearl Harbor, North Shore & island experiences." />
-<meta name="twitter:image" content="https://thingstodoinoahuhawaii.com/og-image.jpg" />
+  <!-- Open Graph / Social Media Preview (WhatsApp, Facebook, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thingstodoinoahuhawaii.com/" />
+  <meta property="og:title" content="The Best Things to Do in Oahu, Hawaii | Top Tours & Tickets" />
+  <meta property="og:description" content="Book the top 24 highest-rated tours and activities in Oahu, Hawaii — snorkeling, Pearl Harbor, North Shore & island experiences." />
+  <meta property="og:image" content="https://thingstodoinoahuhawaii.com/og-image.jpg" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Best Things to Do in Oahu, Hawaii | Top Tours & Tickets" />
+  <meta name="twitter:description" content="Book the top 24 highest-rated tours and activities in Oahu, Hawaii — snorkeling, Pearl Harbor, North Shore & island experiences." />
+  <meta name="twitter:image" content="https://thingstodoinoahuhawaii.com/og-image.jpg" />
+
   <style>
     :root {
       --bg: #f6f3ee;
@@ -26,8 +28,8 @@
       --accent-hover: #a83316;
       --text: #111111;
       --muted: #555555;
-      --border: #e2e2e2;
-      --green: #00aa6c;
+      --border: #d8d1c7;
+      --star: #f5b301;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,7 +75,7 @@
       padding: 9px 18px;
       font-size: 14px;
       font-weight: 700;
-      border-radius: 6px;
+      border-radius: 4px;
       white-space: nowrap;
       transition: background 0.2s;
     }
@@ -82,7 +84,7 @@
     /* Compact Time & Weather Strip */
     .info-strip {
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e2e2;
     }
     .info-inner {
       max-width: 1220px;
@@ -132,74 +134,237 @@
       white-space: nowrap;
     }
 
-    /* 3-Column Viator-Style Grid */
+    /* 3-Column Editorial Ticket Grid */
     .tours-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 22px;
+      align-items: stretch;
     }
-    .tour-card {
+    .ticket-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+      border: 1.5px solid #222222;
       display: flex;
       flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .tour-card:hover {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    .ticket-card:hover {
       transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
     }
-    .card-img-wrap { position: relative; height: 220px; overflow: hidden; background: #e5e5e5; }
-    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .badge-pill {
+
+    /* Image + Ribbon + Category Tag */
+    .ticket-img-wrap {
+      position: relative;
+      height: 205px;
+      background: #e5e5e5;
+      border-bottom: 1.5px solid #222222;
+      overflow: hidden;
+    }
+    .ticket-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ticket-ribbon {
       position: absolute;
       top: 12px;
-      left: 12px;
-      background: #fbe4e0;
-      color: #b42318;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      line-height: 1.2;
+      right: 0;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px 5px 16px;
+      clip-path: polygon(8px 0%, 100% 0%, 100% 100%, 8px 100%, 0% 50%);
     }
-    .badge-pill.pick { background: #047857; color: #ffffff; }
-    .heart-icon {
+    .ticket-ribbon.pick { background: #1e4b3c; }
+    .ticket-cat {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 30px;
-      height: 30px;
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-top: 1.5px solid #222222;
+      border-right: 1.5px solid #222222;
+      padding: 4px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    /* Card Body */
+    .ticket-body {
+      padding: 14px 16px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .ticket-rating {
       display: flex;
       align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 1px 3px rgba(0,0,0,0.45));
+      gap: 6px;
+      font-size: 12.5px;
+      color: #333333;
+      margin-bottom: 8px;
     }
-    .dots {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 5px;
+    .ticket-stars {
+      color: var(--star);
+      font-size: 13px;
+      letter-spacing: 1px;
     }
-    .dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); }
-    .dots span.active { background: #ffffff; }
+    .ticket-rating strong { color: #111111; font-weight: 800; }
+    .ticket-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.28;
+      color: #111111;
+      margin-bottom: 12px;
+    }
 
-    .card-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
-    .card-title { font-size: 17px; font-weight: 700; line-height: 1.3; color: #111111; margin-bottom: 8px; }
-    .card-meta { font-size: 13px; color: #555555; line-height: 1.4; margin-bottom: 16px; }
-    .card-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .rating { display: flex; align-items: center; gap: 5px; font-size: 14px; color: #111111; }
-    .rating strong { font-weight: 700; }
-    .price { font-size: 13px; color: #555555; white-space: nowrap; }
-    .price strong { font-size: 18px; color: #111111; font-weight: 800; }
-    .price del { color: #777777; font-size: 13px; margin-right: 3px; }
-    .price .sale { color: #b42318; }
+    /* 3-Column Spec Grid */
+    .ticket-specs {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.9fr;
+      border-top: 1px solid #d9d4cb;
+      border-bottom: 1px solid #d9d4cb;
+      padding: 8px 0;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .spec-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #666666;
+      margin-bottom: 2px;
+    }
+    .spec-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.25;
+    }
+
+    .ticket-desc {
+      font-size: 12.5px;
+      color: #444444;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .ticket-best-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .ticket-best-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #111111;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    /* Loved / Watch For Columns */
+    .ticket-proscons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      border-top: 1px solid #e6e1d9;
+      padding-top: 10px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: #333333;
+    }
+    .pc-col + .pc-col {
+      border-left: 1px solid #e6e1d9;
+      padding-left: 12px;
+    }
+    .pc-title {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0b6e4f;
+      margin-bottom: 4px;
+    }
+    .pc-title.watch { color: #9a5b13; }
+    .pc-list { list-style: none; padding: 0; margin: 0; }
+    .pc-list li {
+      position: relative;
+      padding-left: 10px;
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+    .pc-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #555555;
+      font-weight: 800;
+    }
+
+    .ticket-note {
+      font-size: 10.5px;
+      color: #777777;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* Ticket Perforation + Side Notches */
+    .ticket-perf {
+      position: relative;
+      border-top: 1.5px dashed #b9b1a5;
+      margin-top: 6px;
+    }
+    .ticket-perf::before,
+    .ticket-perf::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 16px;
+      height: 16px;
+      background: var(--bg);
+      border: 1.5px solid #222222;
+      border-radius: 50%;
+    }
+    .ticket-perf::before { left: -9px; border-left-color: transparent; border-bottom-color: transparent; transform: rotate(45deg); }
+    .ticket-perf::after { right: -9px; border-right-color: transparent; border-top-color: transparent; transform: rotate(45deg); }
+
+    /* Ticket Stub Footer */
+    .ticket-footer {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .ticket-price-wrap { line-height: 1.2; }
+    .ticket-price-line { font-size: 11px; color: #555555; font-weight: 700; }
+    .ticket-price-line strong { font-size: 21px; color: #111111; font-weight: 900; margin: 0 2px; }
+    .ticket-price-line del { color: #888888; font-size: 12px; margin-right: 3px; }
+    .ticket-price-line strong.sale { color: var(--accent); }
+    .ticket-subnote { font-size: 10.5px; color: #666666; margin-top: 4px; }
+
+    .ticket-btn {
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 14px;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .ticket-btn:hover { background: var(--accent-hover); }
 
     /* Footer with 5 Required Links */
     footer {
@@ -243,8 +408,8 @@
       max-width: 900px;
     }
 
-    @media (max-width: 960px) { .tours-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) {
+    @media (max-width: 1024px) { .tours-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) {
       .tours-grid { grid-template-columns: 1fr; }
       .brand-text strong { font-size: 14px; }
       .info-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -295,13 +460,13 @@
   <!-- Tours Grid (3 per row, 24 Tours) -->
   <main class="section">
     <div class="section-eyebrow">Top Rated on Viator · Checked Jan 2027</div>
-<div class="section-header">
-  <h1>The Best Things to Do in Oahu, Hawaii</h1>
-  <a href="https://www.viator.com/Oahu/d672-ttd?pid=P00340900&mcid=42383&medium=link&medium_version=selector" target="_blank" rel="nofollow sponsored">Browse all tours →</a>
-</div>
-<p style="color: var(--muted); font-size: 15px; margin-top: -12px; margin-bottom: 20px;">
-  Top-rated Oahu tours, snorkeling, Pearl Harbor & island experiences — easy online booking.
-</p>
+    <div class="section-header">
+      <h1>The Best Things to Do in Oahu, Hawaii</h1>
+      <a href="https://www.viator.com/Oahu/d672-ttd?pid=P00340900&mcid=42383&medium=link&medium_version=selector" target="_blank" rel="nofollow sponsored">Browse all tours →</a>
+    </div>
+    <p style="color: var(--muted); font-size: 15px; margin-top: -12px; margin-bottom: 24px;">
+      Top-rated Oahu tours, snorkeling, Pearl Harbor & island experiences — easy online booking.
+    </p>
 
     <div class="tours-grid" id="tours-container"></div>
   </main>
@@ -340,61 +505,96 @@
     setInterval(updateHonoluluTime, 1000);
 
     const tours = [
-      { title: "Oahu: Full or Half Day Grand Circle Island Tour", rating: "5.0", reviews: "20,322", duration: "6 hours 30 minutes to 9 hours", cancel: "Free Cancellation", price: "$100", oldPrice: "", badge: "Offers Available", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/32/18/02/56/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Oahu/Oahu-Grand-Circle-Island-and-Haleiwa-Town-Full-Day-Guided-Tour/d672-3961P37?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Oahu: Grand Tour Around Island with Snorkeling", rating: "4.8", reviews: "11,621", duration: "8 to 10 hours", cancel: "Free Cancellation", price: "$89", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8b/9a/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Honolulu/Grand-Tour-Around-Island-with-Snorkeling-16-Locations/d59070-375182P1?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Salute to Pearl Harbor Tour", rating: "4.7", reviews: "9,131", duration: "5 hours", cancel: "Free Cancellation", price: "$59", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/aa/49/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Honolulu/Salute-to-Pearl-Harbor-and-USS-Arizona/d59070-6845P16?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Parasailing Experience in Waikiki, HI", rating: "4.9", reviews: "9,013", duration: "1 hour", cancel: "Free Cancellation", price: "$44", oldPrice: "", badge: "Offers Available", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8b/b8/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Oahu/Xtreme-Parasail/d672-32200P1?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Majestic Circle Island Tour with Waimea Falls and Byodo Inn Oahu", rating: "4.9", reviews: "8,491", duration: "9 hours", cancel: "Free Cancellation", price: "$186", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/c8/15/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Honolulu/Majestic-Circle-Island/d59070-6845P13?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Pearl Harbor Remembered Tour", rating: "4.9", reviews: "6,584", duration: "7 hours", cancel: "Free Cancellation", price: "$150", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8c/f8/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Honolulu/Pearl-Harbor-Remembered/d59070-6845P15?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Pearl Harbor USS Arizona Memorial", rating: "4.5", reviews: "6,509", duration: "4 hours", cancel: "Free Cancellation", price: "$55", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/ab/6a/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Pearl-Harbor-and-Honolulu-City-Tour/d59070-117916P4?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Oahu Circle Island Snorkeling Tour: Dole, Pali Lookout & More", rating: "4.6", reviews: "6,241", duration: "10 to 12 hours", cancel: "Free Cancellation", price: "$118", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/9b/10/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Oahu-Circle-Island-Snorkeling-Tour-16-Points-of-Interest/d59070-191335P1?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Pearl Harbor City Tour", rating: "4.9", reviews: "5,324", duration: "5 hours", cancel: "Free Cancellation", price: "$72", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/ca/49/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Half-Day-Pearl-Harbor-City-Tour-from-Waikiki/d59070-6845P21?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Oahu Small-Group Circle Island Tour with Turtle Snorkeling", rating: "4.9", reviews: "5,276", duration: "8 hours", cancel: "Free Cancellation", price: "$149", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/32/69/70/fc/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Small-Group-Circle-Island-Tour-with-Snorkeling/d59070-12446SNORKEL?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Waikiki Trolley Hop-On Hop-Off Tour of Honolulu", rating: "4.7", reviews: "5,174", duration: "1 hour 50 minutes", cancel: "", price: "$22", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/bd/ce/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Waikiki-Trolley-Hop-On-Hop-Off-Tour-of-Honolulu/d672-6845HOHO?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Waikiki Turtle Canyon Guided Snorkel: Turtle Guarantee", rating: "4.8", reviews: "5,159", duration: "2 hours", cancel: "Free Cancellation", price: "$63", oldPrice: "$79", badge: "Special Offer", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/b1/ab/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Turtle-Canyons-Snorkel-Excursion/d672-64185P2?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Pearl Harbor, USS Arizona Memorial & Honolulu Deluxe Coach Tour", rating: "4.9", reviews: "5,075", duration: "5 to 9 hours", cancel: "Free Cancellation", price: "$59", oldPrice: "$94", badge: "Special Offer", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/bd/4d/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Oahu-Deluxe-Pearl-Harbor-USS-Arizona-Memorial-City-Tour/d59070-3961P22?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Waikiki Trolley Ocean View Blue Line", rating: "4.9", reviews: "5,040", duration: "1 hour 50 minutes", cancel: "", price: "$35", oldPrice: "", badge: "Traveler Pick", badgeClass: "pick", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8a/8a/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Waikiki-Trolley-Ocean-Diamond-Head-Line/d672-6845P8?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Oahu Circle Island Tour with Waimea Valley Waterfall", rating: "4.8", reviews: "4,532", duration: "9 hours", cancel: "Free Cancellation", price: "$154", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c4/e7/a6/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Circle-Island-Tour-with-Waimea-Waterfall/d672-67418P2?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Hidden Gems of Oahu Circle Island Tour with Byodo In Temple", rating: "4.9", reviews: "4,465", duration: "9 hours", cancel: "Free Cancellation", price: "$159", oldPrice: "", badge: "Traveler Pick", badgeClass: "pick", img: "https://media.tacdn.com/media/attractions-splice-spp-360x240/10/30/d2/36.jpg", link: "https://www.viator.com/tours/Oahu/Hidden-Gems-of-Oahu-Circle-Island-Tour-with-Byodo-In-Temple/d672-67418P8?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Waikiki Turtle Canyon Snorkel Adventure on Oahu", rating: "4.9", reviews: "4,155", duration: "2 hours", cancel: "Free Cancellation", price: "$71", oldPrice: "$89", badge: "Special Offer", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/c3/9a/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Snorkel-tours-Sunset-cruises-Private-charters/d672-320916P1?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Oahu: Mauka Warriors Luau Honoring Polynesia's Forgotten History", rating: "4.8", reviews: "4,047", duration: "4 hours", cancel: "Free Cancellation", price: "$154", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/32/e6/0c/72/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Polynesian-activities-feast-and-Oahus-newest-most-unique-show/d59070-409905P1?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Toa Luau at Waimea Valley, Oahu", rating: "4.9", reviews: "3,885", duration: "3 hours", cancel: "Free Cancellation", price: "$145", oldPrice: "", badge: "Likely to Sell Out", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/7d/60/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Toa-Luau-at-Waimea-Valley/d672-64093P2?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Oahu's North Shore: 8-Line Zipline Adventure", rating: "5.0", reviews: "3,824", duration: "2 hours 30 minutes", cancel: "Free Cancellation", price: "$204", oldPrice: "", badge: "Likely to Sell Out", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2f/ee/e9/39/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Zipline-Tour-On-Oahus-North-Shore/d672-12849P1?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Oahu: The Magical Mystery Show! at Hilton Waikiki Beach Hotel", rating: "4.9", reviews: "3,750", duration: "2 hours", cancel: "Free Cancellation", price: "$109", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c4/ee/7d/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/The-Magical-Mystery-Show/d59070-361002P2?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Beginner Scuba No Certification/Swimming Needed + Free Videos", rating: "4.9", reviews: "3,709", duration: "1 hour 30 minutes", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/ae/d8/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/No-Certification-Required-Guided-Scuba-Diving-Tour/d59070-36559P1?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Oahu: North Shore Tour with Waimea Waterfall", rating: "4.9", reviews: "3,691", duration: "8 hours", cancel: "Free Cancellation", price: "$154", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c3/b3/a5/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/North-Shore-Beach-Bus/d59070-33545P1?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Oahu Shark Dive on the North Shore", rating: "4.8", reviews: "3,285", duration: "1 hour 30 minutes", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "", badgeClass: "", img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/9e/1f/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Polynesian-Cultural-Center-Luau/d672-3487TICKET?pid=P00340900&mcid=42383&medium=link" }
+      { title: "Oahu: Full or Half Day Grand Circle Island Tour", cat: "CIRCLE ISLAND", rating: "5.0", reviews: "20,322", duration: "6.5–9 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$100", oldPrice: "", badge: "Offers Available", badgeClass: "", bestFor: "First-time visitors seeing Oahu in one day", loved: ["Covers top coastal & North Shore highlights", "Knowledgeable local guides"], watch: ["Full-day option runs long", "Popular stops can get busy"], img: "https://dynamic-media.tacdn.com/media/photo-o/32/18/02/56/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Oahu/Oahu-Grand-Circle-Island-and-Haleiwa-Town-Full-Day-Guided-Tour/d672-3961P37?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Oahu: Grand Tour Around Island with Snorkeling", cat: "ISLAND & SNORKEL", rating: "4.8", reviews: "11,621", duration: "8–10 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$89", oldPrice: "", badge: "Most Reviewed", badgeClass: "", bestFor: "Combining sightseeing and snorkeling", loved: ["Great value full-day route", "Includes snorkeling stop"], watch: ["Bring swimwear & towel", "Long day on the road"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8b/9a/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Honolulu/Grand-Tour-Around-Island-with-Snorkeling-16-Locations/d59070-375182P1?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Salute to Pearl Harbor Tour", cat: "HISTORY TOUR", rating: "4.7", reviews: "9,131", duration: "5 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$59", oldPrice: "", badge: "", badgeClass: "", bestFor: "A focused half-day Pearl Harbor visit", loved: ["Easy, budget-friendly option", "Covers key historic sites"], watch: ["Early morning start", "Bags not allowed inside"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/aa/49/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Honolulu/Salute-to-Pearl-Harbor-and-USS-Arizona/d59070-6845P16?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Parasailing Experience in Waikiki, HI", cat: "WATER SPORTS", rating: "4.9", reviews: "9,013", duration: "1 h", start: "Check-in at pier", group: "Boat ride", cancel: "Free Cancellation", price: "$44", oldPrice: "", badge: "Offers Available", badgeClass: "", bestFor: "Quick aerial views of Waikiki Beach", loved: ["Fast 1-hour adventure", "Affordable thrill over the water"], watch: ["Weather-dependent", "No loose items allowed"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8b/b8/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Oahu/Xtreme-Parasail/d672-32200P1?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Majestic Circle Island Tour with Waimea Falls and Byodo Inn Oahu", cat: "CIRCLE ISLAND", rating: "4.9", reviews: "8,491", duration: "9 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$186", oldPrice: "", badge: "", badgeClass: "", bestFor: "Waterfalls, temples & scenic comfort", loved: ["Includes Waimea Falls & Byodo-In", "High-rated guided experience"], watch: ["Higher price than basic routes", "Full 9-hour schedule"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/c8/15/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Honolulu/Majestic-Circle-Island/d59070-6845P13?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Pearl Harbor Remembered Tour", cat: "HISTORY TOUR", rating: "4.9", reviews: "6,584", duration: "7 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$150", oldPrice: "", badge: "", badgeClass: "", bestFor: "In-depth Pearl Harbor & historic stops", loved: ["Detailed historical narration", "4.9 rating across 6,500+ reviews"], watch: ["Longer 7-hour tour", "Follow strict bag rules"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8c/f8/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Honolulu/Pearl-Harbor-Remembered/d59070-6845P15?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Pearl Harbor USS Arizona Memorial", cat: "HISTORY TOUR", rating: "4.5", reviews: "6,509", duration: "4 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$55", oldPrice: "", badge: "", badgeClass: "", bestFor: "Shortest way to visit USS Arizona", loved: ["Quick 4-hour schedule", "Low starting price"], watch: ["Limited to core memorial stops", "Strict security rules"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/ab/6a/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Pearl-Harbor-and-Honolulu-City-Tour/d59070-117916P4?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Oahu Circle Island Snorkeling Tour: Dole, Pali Lookout & More", cat: "ISLAND & SNORKEL", rating: "4.6", reviews: "6,241", duration: "10–12 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$118", oldPrice: "", badge: "", badgeClass: "", bestFor: "Packing maximum Oahu stops in one day", loved: ["Dole Plantation & Pali Lookout", "Includes snorkeling time"], watch: ["Very long 10–12 hour day", "Brief time at some stops"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/9b/10/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Oahu-Circle-Island-Snorkeling-Tour-16-Points-of-Interest/d59070-191335P1?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Pearl Harbor City Tour", cat: "CITY & HISTORY", rating: "4.9", reviews: "5,324", duration: "5 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$72", oldPrice: "", badge: "", badgeClass: "", bestFor: "Pearl Harbor plus Honolulu city sights", loved: ["Balanced half-day pace", "Strong 4.9 guest rating"], watch: ["Morning pickup", "Clear bag policy applies"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/ca/49/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Half-Day-Pearl-Harbor-City-Tour-from-Waikiki/d59070-6845P21?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Oahu Small-Group Circle Island Tour with Turtle Snorkeling", cat: "SMALL GROUP", rating: "4.9", reviews: "5,276", duration: "8 h", start: "Pickup or meet", group: "Small group", cancel: "Free Cancellation", price: "$149", oldPrice: "", badge: "", badgeClass: "", bestFor: "More personal pace with turtle snorkeling", loved: ["Smaller group experience", "Includes turtle snorkeling"], watch: ["Sells out faster in peak season", "Pack dry clothes"], img: "https://dynamic-media.tacdn.com/media/photo-o/32/69/70/fc/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Small-Group-Circle-Island-Tour-with-Snorkeling/d59070-12446SNORKEL?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Waikiki Trolley Hop-On Hop-Off Tour of Honolulu", cat: "SIGHTSEEING PASS", rating: "4.7", reviews: "5,174", duration: "1 h 50 m", start: "Multiple stops", group: "Hop-on hop-off", cancel: "", price: "$22", oldPrice: "", badge: "", badgeClass: "", bestFor: "Flexible budget travel around Honolulu", loved: ["Affordable $22 starting price", "Easy access to key spots"], watch: ["No free cancellation listed", "Open-air seating in sun"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/bd/ce/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Waikiki-Trolley-Hop-On-Hop-Off-Tour-of-Honolulu/d672-6845HOHO?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Waikiki Turtle Canyon Guided Snorkel: Turtle Guarantee", cat: "SNORKEL CRUISE", rating: "4.8", reviews: "5,159", duration: "2 h", start: "Waikiki harbor", group: "Boat tour", cancel: "Free Cancellation", price: "$63", oldPrice: "$79", badge: "Special Offer", badgeClass: "", bestFor: "First-time snorkelers wanting sea turtles", loved: ["Discounted from $79 to $63", "Quick 2-hour ocean trip"], watch: ["Book mornings for calm water", "Bring reef-safe sunscreen"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/b1/ab/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Turtle-Canyons-Snorkel-Excursion/d672-64185P2?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Pearl Harbor, USS Arizona Memorial & Honolulu Deluxe Coach Tour", cat: "COACH TOUR", rating: "4.9", reviews: "5,075", duration: "5–9 h", start: "Pickup or meet", group: "Deluxe coach", cancel: "Free Cancellation", price: "$59", oldPrice: "$94", badge: "Special Offer", badgeClass: "", bestFor: "Air-conditioned comfort at a sale price", loved: ["Big discount from $94 to $59", "Flexible 5–9 hour options"], watch: ["Security rules for bags", "Early departure"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/bd/4d/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Oahu-Deluxe-Pearl-Harbor-USS-Arizona-Memorial-City-Tour/d59070-3961P22?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Waikiki Trolley Ocean View Blue Line", cat: "SCENIC RIDE", rating: "4.9", reviews: "5,040", duration: "1 h 50 m", start: "Multiple stops", group: "Open-air trolley", cancel: "", price: "$35", oldPrice: "", badge: "Traveler Pick", badgeClass: "pick", bestFor: "Relaxed coastal views without driving", loved: ["4.9 rating from 5,000+ riders", "Scenic coastline route"], watch: ["No free cancellation listed", "Bring hat & sunglasses"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8a/8a/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Waikiki-Trolley-Ocean-Diamond-Head-Line/d672-6845P8?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Oahu Circle Island Tour with Waimea Valley Waterfall", cat: "CIRCLE ISLAND", rating: "4.8", reviews: "4,532", duration: "9 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$154", oldPrice: "", badge: "", badgeClass: "", bestFor: "Waterfall walks & North Shore stops", loved: ["Includes Waimea Valley visit", "Well-paced full day"], watch: ["Walk required to waterfall", "Bring comfortable shoes"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c4/e7/a6/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Circle-Island-Tour-with-Waimea-Waterfall/d672-67418P2?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Hidden Gems of Oahu Circle Island Tour with Byodo In Temple", cat: "HIDDEN GEMS", rating: "4.9", reviews: "4,465", duration: "9 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$159", oldPrice: "", badge: "Traveler Pick", badgeClass: "pick", bestFor: "Off-the-beaten-path photo stops", loved: ["Includes Byodo-In Temple", "Top-rated local guides"], watch: ["Full 9-hour day", "Weather varies on East Side"], img: "https://media.tacdn.com/media/attractions-splice-spp-360x240/10/30/d2/36.jpg", link: "https://www.viator.com/tours/Oahu/Hidden-Gems-of-Oahu-Circle-Island-Tour-with-Byodo-In-Temple/d672-67418P8?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Waikiki Turtle Canyon Snorkel Adventure on Oahu", cat: "SNORKEL CRUISE", rating: "4.9", reviews: "4,155", duration: "2 h", start: "Waikiki harbor", group: "Boat tour", cancel: "Free Cancellation", price: "$71", oldPrice: "$89", badge: "Special Offer", badgeClass: "", bestFor: "Highest-rated 2-hour turtle cruise", loved: ["4.9 rating across 4,100+ reviews", "Sale price ($71 vs $89)"], watch: ["Arrive early for check-in", "Light seasickness prep if needed"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/c3/9a/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Snorkel-tours-Sunset-cruises-Private-charters/d672-320916P1?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Oahu: Mauka Warriors Luau Honoring Polynesia's Forgotten History", cat: "LUAU & DINNER", rating: "4.8", reviews: "4,047", duration: "4 h", start: "Evening check-in", group: "Evening show", cancel: "Free Cancellation", price: "$154", oldPrice: "", badge: "", badgeClass: "", bestFor: "Cultural storytelling & fire dancing", loved: ["High-energy evening show", "Dinner & activities included"], watch: ["Allow travel time from Waikiki", "Book ahead for weekends"], img: "https://dynamic-media.tacdn.com/media/photo-o/32/e6/0c/72/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/Polynesian-activities-feast-and-Oahus-newest-most-unique-show/d59070-409905P1?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Toa Luau at Waimea Valley, Oahu", cat: "LUAU & DINNER", rating: "4.9", reviews: "3,885", duration: "3 h", start: "North Shore", group: "Evening show", cancel: "Free Cancellation", price: "$145", oldPrice: "", badge: "Likely to Sell Out", badgeClass: "", bestFor: "Intimate luau setting in Waimea Valley", loved: ["Scenic North Shore venue", "4.9 guest rating"], watch: ["Fills up quickly", "Located on North Shore"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/7d/60/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Toa-Luau-at-Waimea-Valley/d672-64093P2?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Oahu's North Shore: 8-Line Zipline Adventure", cat: "ADVENTURE", rating: "5.0", reviews: "3,824", duration: "2 h 30 m", start: "North Shore", group: "Small group", cancel: "Free Cancellation", price: "$204", oldPrice: "", badge: "Likely to Sell Out", badgeClass: "", bestFor: "Adrenaline & panoramic North Shore views", loved: ["Perfect 5.0 rating", "8 zipline runs included"], watch: ["Closed-toe shoes required", "Higher ticket price"], img: "https://dynamic-media.tacdn.com/media/photo-o/2f/ee/e9/39/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Zipline-Tour-On-Oahus-North-Shore/d672-12849P1?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Oahu: The Magical Mystery Show! at Hilton Waikiki Beach Hotel", cat: "EVENING SHOW", rating: "4.9", reviews: "3,750", duration: "2 h", start: "Waikiki hotel", group: "Indoor show", cancel: "Free Cancellation", price: "$109", oldPrice: "", badge: "", badgeClass: "", bestFor: "Couples & families wanting indoor nightlife", loved: ["Walkable in central Waikiki", "Close-up comedy & magic"], watch: ["Limited seats per show", "Evening schedule only"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c4/ee/7d/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/The-Magical-Mystery-Show/d59070-361002P2?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Beginner Scuba No Certification/Swimming Needed + Free Videos", cat: "SCUBA DIVING", rating: "4.9", reviews: "3,709", duration: "1 h 30 m", start: "Honolulu area", group: "Guided dive", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "", badgeClass: "", bestFor: "First-time divers with no license", loved: ["No certification required", "Free underwater videos included"], watch: ["No flying right after diving", "Confirm health requirements"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/ae/d8/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/No-Certification-Required-Guided-Scuba-Diving-Tour/d59070-36559P1?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Oahu: North Shore Tour with Waimea Waterfall", cat: "NORTH SHORE", rating: "4.9", reviews: "3,691", duration: "8 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$154", oldPrice: "", badge: "", badgeClass: "", bestFor: "Dedicated North Shore beach & waterfall day", loved: ["Easy day trip from Waikiki", "Includes Waimea Waterfall"], watch: ["Full 8-hour excursion", "Bring swimwear for the falls"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c3/b3/a5/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/North-Shore-Beach-Bus/d59070-33545P1?pid=P00340900&mcid=42383&medium=link" },
+      { title: "Oahu Shark Dive on the North Shore", cat: "WILDLIFE TOUR", rating: "4.8", reviews: "3,285", duration: "1 h 30 m", start: "North Shore", group: "Boat tour", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "", badgeClass: "", bestFor: "Bucket-list North Shore wildlife adventure", loved: ["Unique shark-viewing encounter", "Short 90-minute trip"], watch: ["Open-ocean boat ride", "Bring a towel & dry clothes"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/9e/1f/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Polynesian-Cultural-Center-Luau/d672-3487TICKET?pid=P00340900&mcid=42383&medium=link" }
     ];
 
     const container = document.getElementById('tours-container');
     container.innerHTML = tours.map(t => `
-      <a class="tour-card" href="${t.link}" target="_blank" rel="nofollow sponsored">
-        <div class="card-img-wrap">
+      <article class="ticket-card">
+        <div class="ticket-img-wrap">
           <img src="${t.img}" alt="${t.title}" loading="lazy">
-          ${t.badge ? `<span class="badge-pill ${t.badgeClass}">${t.badge}</span>` : ''}
-          <span class="heart-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-            </svg>
-          </span>
-          <div class="dots" aria-hidden="true">
-            <span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
+          ${t.badge ? `<span class="ticket-ribbon ${t.badgeClass}">${t.badge}</span>` : ''}
+          <span class="ticket-cat">${t.cat}</span>
         </div>
-        <div class="card-body">
-          <h2 class="card-title">${t.title}</h2>
-          <div class="card-meta">${t.duration}${t.cancel ? ` • ${t.cancel}` : ''}</div>
-          <div class="card-bottom">
-            <div class="rating">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#00aa6c" aria-hidden="true">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-              </svg>
-              <strong>${t.rating} (${t.reviews})</strong>
+
+        <div class="ticket-body">
+          <div class="ticket-rating">
+            <span class="ticket-stars" aria-hidden="true">★★★★★</span>
+            <strong>${t.rating}</strong> (${t.reviews} reviews)
+          </div>
+          <h2 class="ticket-title">${t.title}</h2>
+
+          <div class="ticket-specs">
+            <div>
+              <div class="spec-label">Duration</div>
+              <div class="spec-val">${t.duration}</div>
             </div>
-            <div class="price">from ${t.oldPrice ? `<del>${t.oldPrice}</del><strong class="sale">${t.price}</strong>` : `<strong>${t.price}</strong>`}</div>
+            <div>
+              <div class="spec-label">Start</div>
+              <div class="spec-val">${t.start}</div>
+            </div>
+            <div>
+              <div class="spec-label">Group</div>
+              <div class="spec-val">${t.group}</div>
+            </div>
           </div>
+
+          <div class="ticket-best-label">Best For</div>
+          <div class="ticket-best-val">${t.bestFor}</div>
+
+          <div class="ticket-proscons">
+            <div class="pc-col">
+              <div class="pc-title">Loved</div>
+              <ul class="pc-list">
+                ${t.loved.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="pc-col">
+              <div class="pc-title watch">Watch For</div>
+              <ul class="pc-list">
+                ${t.watch.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="ticket-note">Summary based on recent guest reviews and listing details</div>
         </div>
-      </a>
+
+        <div class="ticket-perf"></div>
+
+        <div class="ticket-footer">
+          <div class="ticket-price-wrap">
+            <div class="ticket-price-line">
+              FROM ${t.oldPrice ? `<del>${t.oldPrice}</del><strong class="sale">${t.price}</strong>` : `<strong>${t.price}</strong>`} per person
+            </div>
+            <div class="ticket-subnote">${t.cancel ? `${t.cancel} · ` : ''}Live price & availability</div>
+          </div>
+          <a href="${t.link}" target="_blank" rel="nofollow sponsored" class="ticket-btn">Check availability →</a>
+        </div>
+      </article>
     `).join('');
   </script>
 </body>
