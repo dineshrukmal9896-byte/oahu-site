@@ -182,54 +182,158 @@
       margin: 0 auto;
     }
 
-    /* Browse ALL Oahu Hotels Banner (Above Top 6) */
-    .all-hotels-box {
-      background: linear-gradient(135deg, #0f3b5c 0%, #17527e 100%);
-      color: #ffffff;
-      border: 1.5px solid var(--border);
-      padding: 26px 28px;
+    /* Animated Horizontal Hotel Ticket Banner */
+    .hotel-ticket {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      background: #ffffff;
+      border: 2px solid #222222;
       margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hotel-ticket:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.13);
+    }
+    .hotel-ticket-left {
+      padding: 22px 26px 0;
+      background: linear-gradient(135deg, #fffaf2 0%, #f3efe8 100%);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 20px;
+      gap: 12px;
+      position: relative;
     }
-    .all-hotels-text {
-      max-width: 680px;
-    }
-    .all-hotels-eyebrow {
+    .hotel-ticket-eyebrow {
       font-size: 10.5px;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #f3c6a5;
-      margin-bottom: 6px;
+      color: var(--accent);
     }
-    .all-hotels-text h2 {
-      font-size: clamp(20px, 2.4vw, 26px);
+    .hotel-ticket-title {
+      font-size: clamp(20px, 2.5vw, 25px);
       font-weight: 900;
-      margin: 0 0 6px;
+      color: #111111;
+      line-height: 1.2;
+      margin: 4px 0 6px;
+    }
+    .hotel-ticket-sub {
+      font-size: 13.5px;
+      color: #444444;
+      max-width: 620px;
+      line-height: 1.45;
+    }
+
+    /* Animated Oahu Skyline & Beach Strip */
+    .hotel-skyline {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 12px;
+      padding-top: 8px;
+      border-bottom: 4px solid #1d7a8a;
+      overflow: hidden;
+    }
+    .hotel-skyline svg {
+      display: block;
+      transform-origin: bottom center;
+    }
+
+    /* Always-On Animations */
+    .hotel-skyline .anim-sun {
+      animation: sunFloat 2.8s ease-in-out infinite alternate;
+    }
+    .hotel-skyline .anim-palm-left {
+      animation: palmSway 1.8s ease-in-out infinite alternate;
+    }
+    .hotel-skyline .anim-palm-right {
+      animation: palmSway 2.1s ease-in-out 0.3s infinite alternate-reverse;
+    }
+    .hotel-skyline .anim-building {
+      animation: gentleLift 2.4s ease-in-out infinite alternate;
+    }
+    .hotel-skyline .anim-bungalow {
+      animation: gentleLift 2.4s ease-in-out 0.5s infinite alternate;
+    }
+    @keyframes palmSway {
+      from { transform: rotate(-4deg); }
+      to { transform: rotate(4deg); }
+    }
+    @keyframes sunFloat {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-6px) scale(1.06); }
+    }
+    @keyframes gentleLift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-3px); }
+    }
+
+    /* Ticket Stub Right Side */
+    .hotel-ticket-right {
+      width: 250px;
+      background: var(--navy);
       color: #ffffff;
-      line-height: 1.25;
+      padding: 22px 20px;
+      border-left: 2px dashed #c8d3dc;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      gap: 8px;
     }
-    .all-hotels-text p {
-      font-size: 14.5px;
-      color: #e6eef5;
-      margin: 0;
+    .hotel-ticket-right::before,
+    .hotel-ticket-right::after {
+      content: "";
+      position: absolute;
+      left: -10px;
+      width: 18px;
+      height: 18px;
+      background: var(--bg);
+      border: 2px solid #222222;
+      border-radius: 50%;
     }
-    .all-hotels-btn {
+    .hotel-ticket-right::before { top: -10px; border-top-color: transparent; border-left-color: transparent; transform: rotate(45deg); }
+    .hotel-ticket-right::after { bottom: -10px; border-bottom-color: transparent; border-right-color: transparent; transform: rotate(45deg); }
+
+    .hotel-ticket-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #f3c6a5;
+    }
+    .hotel-ticket-btn {
+      display: block;
+      width: 100%;
       background: var(--accent);
       color: #ffffff;
       text-decoration: none;
-      padding: 13px 22px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
-      white-space: nowrap;
-      border-radius: 3px;
-      transition: background 0.2s;
+      padding: 12px 14px;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.15s;
     }
-    .all-hotels-btn:hover { background: var(--accent-hover); }
+    .hotel-ticket-btn:hover {
+      background: var(--accent-hover);
+      transform: scale(1.03);
+    }
+    .hotel-via {
+      font-size: 11px;
+      color: #cfe0ee;
+      font-weight: 600;
+    }
+    .hotel-via strong { color: #ffffff; }
 
     h2 {
       font-size: 24px;
@@ -497,14 +601,20 @@
       .stays-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 780px) {
+      .hotel-ticket { grid-template-columns: 1fr; }
+      .hotel-ticket-right {
+        width: 100%;
+        border-left: none;
+        border-top: 2px dashed #c8d3dc;
+      }
+      .hotel-ticket-right::before,
+      .hotel-ticket-right::after { display: none; }
       .faq-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
       .stays-grid { grid-template-columns: 1fr; }
       .nav-links a:not(.nav-cta) { display: none; }
       .article-header { padding: 24px 18px; }
-      .all-hotels-box { padding: 20px; }
-      .all-hotels-btn { width: 100%; text-align: center; }
     }
   </style>
 </head>
@@ -538,18 +648,71 @@
       </p>
     </div>
 
-    <!-- Separate Top Banner: Browse ALL Oahu Hotels -->
-    <section class="all-hotels-box" aria-label="Browse all Oahu hotels">
-      <div class="all-hotels-text">
-        <div class="all-hotels-eyebrow">Search Full Oahu Inventory</div>
-        <h2>Want to Browse All Hotels & Stays in Oahu?</h2>
-        <p>
-          Compare hundreds of hotels, beachfront resorts, condos, and vacation rentals across Waikiki, Honolulu, Ko Olina, and the North Shore with live dates and guest reviews.
-        </p>
+    <!-- Animated Oahu Hotels Ticket Banner (Above Top 6) -->
+    <section class="hotel-ticket" aria-label="Browse all Oahu hotels and stays">
+      <div class="hotel-ticket-left">
+        <div>
+          <div class="hotel-ticket-eyebrow">Search Full Oahu Inventory</div>
+          <h2 class="hotel-ticket-title">Want to Browse All Hotels & Stays in Oahu?</h2>
+          <p class="hotel-ticket-sub">
+            Compare hundreds of hotels, beachfront resorts, condos, and vacation rentals across Waikiki, Honolulu, Ko Olina, and the North Shore with live dates and guest reviews.
+          </p>
+        </div>
+
+        <div class="hotel-skyline" aria-hidden="true">
+          <!-- Palm Tree Left -->
+          <svg class="anim-palm-left" width="54" height="58" viewBox="0 0 54 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M27 56C27 42 29 30 31 20" stroke="#7c5032" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M31 20C22 14 14 15 8 22" stroke="#1e7d4b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M31 20C23 8 15 6 7 10" stroke="#25995d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M31 20C38 11 45 10 50 15" stroke="#1e7d4b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M31 20C39 18 44 22 46 28" stroke="#25995d" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Beachfront High-Rise Hotel -->
+          <svg class="anim-building" width="84" height="62" viewBox="0 0 84 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="44" height="54" fill="#ffffff" stroke="#222" stroke-width="2.5"/>
+            <rect x="52" y="24" width="24" height="38" fill="#e9e2d8" stroke="#222" stroke-width="2.5"/>
+            <rect x="16" y="16" width="8" height="8" fill="#a8d8ea" stroke="#222" stroke-width="1.5"/>
+            <rect x="30" y="16" width="8" height="8" fill="#a8d8ea" stroke="#222" stroke-width="1.5"/>
+            <rect x="16" y="30" width="8" height="8" fill="#a8d8ea" stroke="#222" stroke-width="1.5"/>
+            <rect x="30" y="30" width="8" height="8" fill="#a8d8ea" stroke="#222" stroke-width="1.5"/>
+            <rect x="58" y="32" width="12" height="7" fill="#a8d8ea" stroke="#222" stroke-width="1.5"/>
+            <rect x="22" y="46" width="14" height="16" fill="#c8401e" stroke="#222" stroke-width="2"/>
+          </svg>
+
+          <!-- Tropical Sun -->
+          <svg class="anim-sun" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 14px;">
+            <circle cx="26" cy="26" r="14" fill="#f5b301" stroke="#222" stroke-width="2.5"/>
+            <path d="M26 4V9M26 43V48M4 26H9M43 26H48M10.5 10.5L14 14M38 38L41.5 41.5M41.5 10.5L38 14M14 38L10.5 41.5" stroke="#e09f00" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Island Bungalow / Villa -->
+          <svg class="anim-bungalow" width="76" height="50" viewBox="0 0 76 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 26L38 6L70 26H6Z" fill="#c8401e" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="14" y="26" width="48" height="24" fill="#faf4e8" stroke="#222" stroke-width="2.5"/>
+            <rect x="22" y="33" width="12" height="10" fill="#a8d8ea" stroke="#222" stroke-width="1.8"/>
+            <rect x="42" y="33" width="12" height="17" fill="#0f3b5c" stroke="#222" stroke-width="1.8"/>
+          </svg>
+
+          <!-- Palm Tree Right -->
+          <svg class="anim-palm-right" width="50" height="52" viewBox="0 0 54 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M27 56C27 42 25 30 23 20" stroke="#7c5032" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M23 20C32 14 40 15 46 22" stroke="#1e7d4b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M23 20C31 8 39 6 47 10" stroke="#25995d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M23 20C16 11 9 10 4 15" stroke="#1e7d4b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M23 20C15 18 10 22 8 28" stroke="#25995d" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
-      <a href="https://www.booking.com/searchresults.html?label=mkt123sc-8ac7771c-b87c-4887-acc5-5e4df756b0f0&aid=304142&ss=Oahu%2C+United+States&ssne=Maui&ssne_untouched=Maui&efdco=1&lang=en-us&sb=1&src_elem=sb&dest_id=3185&dest_type=region&ac_position=0&ac_click_type=b&ac_langcode=en&ac_suggestion_list_length=5&search_selected=true&search_pageview_id=2b23aefc2305856fdb85e247b4bed059&checkin=2027-01-01&checkout=2027-01-31&group_adults=2&no_rooms=1&group_children=0&order=score" target="_blank" rel="nofollow sponsored" class="all-hotels-btn">
-        Browse All Oahu Hotels →
-      </a>
+
+      <div class="hotel-ticket-right">
+        <span class="hotel-ticket-badge">All Areas • Live Rates</span>
+        <a href="https://www.booking.com/searchresults.html?label=mkt123sc-8ac7771c-b87c-4887-acc5-5e4df756b0f0&aid=304142&ss=Oahu%2C+United+States&ssne=Maui&ssne_untouched=Maui&efdco=1&lang=en-us&sb=1&src_elem=sb&dest_id=3185&dest_type=region&ac_position=0&ac_click_type=b&ac_langcode=en&ac_suggestion_list_length=5&search_selected=true&search_pageview_id=2b23aefc2305856fdb85e247b4bed059&checkin=2027-01-01&checkout=2027-01-31&group_adults=2&no_rooms=1&group_children=0&order=score" target="_blank" rel="nofollow sponsored" class="hotel-ticket-btn">
+          Browse All Oahu Hotels →
+        </a>
+        <div class="hotel-via">Compare deals via <strong>Booking.com</strong></div>
+      </div>
     </section>
 
     <h2>Top 6 Places to Stay in Oahu</h2>
