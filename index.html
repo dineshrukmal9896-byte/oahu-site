@@ -11,13 +11,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thingstodoinoahuhawaii.com/" />
   <meta property="og:title" content="The Best Things to Do in Oahu, Hawaii | Independent Travel Guide" />
-  <meta property="og:description" content="Plan your Oahu trip with honest comparisons of the top 24 tours — snorkeling, Pearl Harbor, North Shore & island experiences." />
+  <meta property="og:description" content="Plan your Oahu trip with honest comparisons of the top tours — snorkeling, Pearl Harbor, North Shore & island experiences." />
   <meta property="og:image" content="https://thingstodoinoahuhawaii.com/oahu-hero-banner.jpg" />
 
   <!-- Twitter / X Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Best Things to Do in Oahu, Hawaii | Independent Travel Guide" />
-  <meta name="twitter:description" content="Plan your Oahu trip with honest comparisons of the top 24 tours — snorkeling, Pearl Harbor, North Shore & island experiences." />
+  <meta name="twitter:description" content="Plan your Oahu trip with honest comparisons of the top tours — snorkeling, Pearl Harbor, North Shore & island experiences." />
   <meta name="twitter:image" content="https://thingstodoinoahuhawaii.com/oahu-hero-banner.jpg" />
 
   <style>
@@ -317,13 +317,50 @@
       white-space: nowrap;
     }
 
+    /* Provider Subheading Block */
+    .provider-heading {
+      margin: 34px 0 6px;
+      padding-top: 22px;
+      border-top: 1.5px solid #d8d1c7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .provider-heading.first {
+      margin-top: 16px;
+      padding-top: 0;
+      border-top: none;
+    }
+    .provider-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .provider-all-link {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #111111;
+      text-decoration: none;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+    .provider-all-link:hover {
+      color: var(--accent);
+    }
+
     /* 3-Column Editorial Ticket Grid */
     .tours-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
       align-items: stretch;
-      margin-top: 20px;
+      margin-top: 16px;
     }
     .ticket-card {
       background: var(--surface);
@@ -672,7 +709,7 @@
         Compare top-rated snorkeling cruises, Pearl Harbor memorials, North Shore circle island routes, and luaus — with honest pros, cons, and practical local tips checked for 2027.
       </p>
       <div class="hero-bar">
-        <a href="#tours" class="hero-btn">Compare 24 Top Tours →</a>
+        <a href="#tours" class="hero-btn">Compare Top Tours →</a>
         <a href="best-snorkeling-oahu.html" class="hero-btn-ghost">Snorkeling Guide</a>
       </div>
     </div>
@@ -713,27 +750,37 @@
         Oahu packs more variety into a single drive than almost anywhere else in the Pacific. In one trip you can snorkel alongside Hawaiian green sea turtles off Waikiki, walk through World War II history at Pearl Harbor, and circle past lush Ko‘olau cliffs, waterfalls, and North Shore surf breaks.
       </p>
       <p>
-        Because parking, timed reservations, and traffic out of Waikiki can eat into your vacation days, choosing the right guided tour often saves both time and stress. Below is our independent breakdown of the 24 highest-reviewed options—with what travelers love and what to watch for.
+        Because parking, timed reservations, and traffic out of Waikiki can eat into your vacation days, choosing the right guided tour often saves both time and stress. Below is our independent breakdown of the highest-reviewed options—with what travelers love and what to watch for.
       </p>
       <div class="editorial-links">
-        <a href="#tours">See all 24 tours →</a>
         <a href="best-snorkeling-oahu.html">Read the Snorkeling Guide →</a>
       </div>
     </div>
   </section>
 
-  <!-- Tours Grid (3 per row, 24 Tours) -->
+  <!-- Tours Grid (12 GetYourGuide + 24 Viator) -->
   <main class="section" id="tours">
     <div class="section-eyebrow">Independent Review Summary · Updated for 2027</div>
     <div class="section-header">
-      <h2>Top 24 Oahu Tours & Experiences</h2>
-      <a href="best-snorkeling-oahu.html">Best Snorkeling Guide →</a>
+      <h2>Top Oahu Tours & Experiences</h2>
     </div>
     <p style="color: var(--muted); font-size: 14.5px; margin-bottom: 10px;">
       Side-by-side comparison of duration, best-for fit, traveler pros & cons, and starting prices.
     </p>
 
-    <div class="tours-grid" id="tours-container"></div>
+    <!-- GetYourGuide Section (12 Tours - Top) -->
+    <div class="provider-heading first" id="getyourguide-tours">
+      <span class="provider-eyebrow">Top rated on GetYourGuide</span>
+      <a href="REPLACE_WITH_GYG_ALL_OAHU_LINK" target="_blank" rel="nofollow sponsored" class="provider-all-link">View all Oahu tours →</a>
+    </div>
+    <div class="tours-grid" id="gyg-container"></div>
+
+    <!-- Viator Section (24 Tours - Bottom) -->
+    <div class="provider-heading" id="viator-tours">
+      <span class="provider-eyebrow">Top rated on Viator</span>
+      <a href="REPLACE_WITH_VIATOR_ALL_OAHU_LINK" target="_blank" rel="nofollow sponsored" class="provider-all-link">View all Oahu tours →</a>
+    </div>
+    <div class="tours-grid" id="viator-container"></div>
   </main>
 
   <!-- FAQ Section -->
@@ -778,7 +825,7 @@
         </nav>
       </div>
       <div class="footer-disclosure">
-        <strong>Affiliate Disclosure:</strong> Things To Do In Oahu Hawaii is an independent travel guide and is not affiliated with any official government tourism board, Viator, Tripadvisor, or tour operator. Some links on this site are affiliate links. If you book a tour through them, we may earn a small commission at no extra cost to you.
+        <strong>Affiliate Disclosure:</strong> Things To Do In Oahu Hawaii is an independent travel guide and is not affiliated with any official government tourism board, GetYourGuide, Viator, Tripadvisor, or tour operator. Some links on this site are affiliate links. If you book a tour through them, we may earn a small commission at no extra cost to you.
       </div>
     </div>
   </footer>
@@ -794,7 +841,24 @@
     updateHonoluluTime();
     setInterval(updateHonoluluTime, 1000);
 
-    const tours = [
+    // 12 GetYourGuide Tours (Replace REPLACE_WITH_GYG_LINK_1..12 with your GetYourGuide affiliate links)
+    const gygTours = [
+      { title: "Shark Cage Dive on the North Shore", cat: "HALEIWA", rating: "4.8", reviews: "1,845", duration: "1.5 hours", start: "Haleiwa", group: "Small group", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "Top Pick", badgeClass: "pick", bestFor: "Bucket-list North Shore shark encounter", loved: ["Safe cage-diving experience", "Small-group boat trip"], watch: ["Open-ocean boat ride", "Bring a towel & dry clothes"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/9e/1f/caption.jpg?w=400&h=300&s=1", link: "REPLACE_WITH_GYG_LINK_1" },
+      { title: "Mauka Warriors Luau Cultural Experience with Dinner", cat: "HONOLULU", rating: "4.6", reviews: "763", duration: "4 hours", start: "Pickup available", group: "Evening show", cancel: "Free Cancellation", price: "$146", oldPrice: "", badge: "", badgeClass: "", bestFor: "Cultural storytelling, dinner & fire dancing", loved: ["High-energy Polynesian show", "Dinner & pickup options available"], watch: ["Allow travel time from Waikiki", "Book ahead for weekends"], img: "https://dynamic-media.tacdn.com/media/photo-o/32/e6/0c/72/caption.jpg?w=400&h=300&s=1", link: "REPLACE_WITH_GYG_LINK_2" },
+      { title: "Waikiki Parasailing", cat: "HONOLULU", rating: "4.7", reviews: "1,645", duration: "1 hour", start: "Honolulu", group: "Boat ride", cancel: "Free Cancellation", price: "$64", oldPrice: "$75", badge: "Special Offer", badgeClass: "", bestFor: "Quick aerial views of Waikiki Beach", loved: ["Sale price ($64 vs $75)", "Fast 1-hour ocean thrill"], watch: ["Weather-dependent", "No loose items allowed"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8b/b8/caption.jpg?w=800&h=600&s=1", link: "REPLACE_WITH_GYG_LINK_3" },
+      { title: "Cirque du Soleil ‘Auana", cat: "HONOLULU", rating: "4.8", reviews: "121", duration: "2 hours", start: "Waikiki", group: "Indoor show", cancel: "Free Cancellation", price: "$107", oldPrice: "", badge: "", badgeClass: "", bestFor: "World-class acrobatics & evening entertainment", loved: ["4.8 rating for production quality", "Great indoor Waikiki nightlife"], watch: ["Evening showtimes only", "Reserve seats early"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c4/ee/7d/caption.jpg?w=400&h=300&s=1", link: "REPLACE_WITH_GYG_LINK_4" },
+      { title: "Diamond Head Hike Tour", cat: "HONOLULU", rating: "4.6", reviews: "91", duration: "3 hours", start: "Pickup available", group: "Guided hike", cancel: "Free Cancellation", price: "$42", oldPrice: "", badge: "", badgeClass: "", bestFor: "Panoramic views over Waikiki & Honolulu", loved: ["Affordable $42 starting price", "Pickup available from Waikiki"], watch: ["Bring water & walking shoes", "Steep stairs near the summit"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8a/8a/caption.jpg?w=400&h=300&s=1", link: "REPLACE_WITH_GYG_LINK_5" },
+      { title: "Circle Island Tour in One Full Day or Two Half Days", cat: "OAHU", rating: "4.8", reviews: "210", duration: "4.5–9.5 hours", start: "Pickup available", group: "Guided tour", cancel: "Free Cancellation", price: "$77", oldPrice: "", badge: "", badgeClass: "", bestFor: "Flexible sightseeing around Oahu", loved: ["Good value at $77", "Choice of full or half days"], watch: ["Full day runs up to 9.5 hours", "Popular lookouts get busy"], img: "https://dynamic-media.tacdn.com/media/photo-o/32/18/02/56/caption.jpg?w=800&h=600&s=1", link: "REPLACE_WITH_GYG_LINK_6" },
+      { title: "Chief's Luau - Hawaiian Luau Dinner & Show Ticket", cat: "KAPOLEI", rating: "4.8", reviews: "38", duration: "3 hours", start: "Pickup available", group: "Evening show", cancel: "Free Cancellation", price: "$144", oldPrice: "", badge: "", badgeClass: "", bestFor: "Classic Hawaiian luau dinner & fire show", loved: ["4.8 guest rating", "Pickup available option"], watch: ["Located in Kapolei (West Oahu)", "Plan evening transport"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/7d/60/caption.jpg?w=400&h=300&s=1", link: "REPLACE_WITH_GYG_LINK_7" },
+      { title: "Kualoa Ranch Hollywood Film Locations Tour", cat: "KANEOHE", rating: "4.6", reviews: "893", duration: "1.5 hours", start: "Kaneohe", group: "Guided tour", cancel: "Free Cancellation", price: "$63", oldPrice: "", badge: "", badgeClass: "", bestFor: "Movie fans & scenic valley views", loved: ["See iconic film sets & valley views", "Short 1.5-hour tour"], watch: ["Located on Windward Side", "Arrive early for check-in"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/c8/15/caption.jpg?w=800&h=600&s=1", link: "REPLACE_WITH_GYG_LINK_8" },
+      { title: "Full-Day Circle Island Tour with Waterfall Swimming", cat: "HONOLULU", rating: "4.9", reviews: "402", duration: "10 hours", start: "Skip the line", group: "Small group", cancel: "Free Cancellation", price: "$141", oldPrice: "$166", badge: "Special Offer", badgeClass: "", bestFor: "Sightseeing plus a waterfall swim", loved: ["Discounted from $166 to $141", "4.9 rating & small group"], watch: ["Long 10-hour day", "Bring swimwear & towel"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c4/e7/a6/caption.jpg?w=400&h=300&s=1", link: "REPLACE_WITH_GYG_LINK_9" },
+      { title: "Waikiki Turtle Canyon Snorkeling Tour (Small group)", cat: "HONOLULU", rating: "4.9", reviews: "166", duration: "2 hours", start: "Honolulu", group: "Small group", cancel: "Free Cancellation", price: "$85", oldPrice: "", badge: "Traveler Pick", badgeClass: "pick", bestFor: "Small-group snorkeling with sea turtles", loved: ["4.9 rating from recent guests", "More relaxed small-group pace"], watch: ["Bring reef-safe sunscreen", "Mornings usually have calmer water"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/b1/ab/caption.jpg?w=400&h=300&s=1", link: "REPLACE_WITH_GYG_LINK_10" },
+      { title: "Kualoa Ranch Guided UTV Tour", cat: "KANEOHE", rating: "4.8", reviews: "89", duration: "2 hours", start: "Kaneohe", group: "Small group", cancel: "Free Cancellation", price: "$162", oldPrice: "", badge: "", badgeClass: "", bestFor: "Off-road adventure through Kualoa Valley", loved: ["Hands-on UTV driving fun", "Stunning mountain & ocean views"], watch: ["Can get dusty or muddy", "Closed-toe shoes recommended"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c3/b3/a5/caption.jpg?w=400&h=300&s=1", link: "REPLACE_WITH_GYG_LINK_11" },
+      { title: "Kualoa Ranch Jurassic Valley Zipline Tour", cat: "KANEOHE", rating: "4.8", reviews: "29", duration: "3 hours", start: "Kaneohe", group: "Guided tour", cancel: "Free Cancellation", price: "$194", oldPrice: "", badge: "", badgeClass: "", bestFor: "Ziplining above lush Jurassic Valley", loved: ["Epic aerial valley views", "4.8 guest rating"], watch: ["Closed-toe shoes required", "Higher ticket price"], img: "https://dynamic-media.tacdn.com/media/photo-o/2f/ee/e9/39/caption.jpg?w=400&h=300&s=1", link: "REPLACE_WITH_GYG_LINK_12" }
+    ];
+
+    // 24 Viator Tours (Original)
+    const viatorTours = [
       { title: "Oahu: Full or Half Day Grand Circle Island Tour", cat: "CIRCLE ISLAND", rating: "5.0", reviews: "20,322", duration: "6.5–9 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$100", oldPrice: "", badge: "Offers Available", badgeClass: "", bestFor: "First-time visitors seeing Oahu in one day", loved: ["Covers top coastal & North Shore highlights", "Knowledgeable local guides"], watch: ["Full-day option runs long", "Popular stops can get busy"], img: "https://dynamic-media.tacdn.com/media/photo-o/32/18/02/56/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Oahu/Oahu-Grand-Circle-Island-and-Haleiwa-Town-Full-Day-Guided-Tour/d672-3961P37?pid=P00340900&mcid=42383&medium=link" },
       { title: "Oahu: Grand Tour Around Island with Snorkeling", cat: "ISLAND & SNORKEL", rating: "4.8", reviews: "11,621", duration: "8–10 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$89", oldPrice: "", badge: "Most Reviewed", badgeClass: "", bestFor: "Combining sightseeing and snorkeling", loved: ["Great value full-day route", "Includes snorkeling stop"], watch: ["Bring swimwear & towel", "Long day on the road"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/8b/9a/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Honolulu/Grand-Tour-Around-Island-with-Snorkeling-16-Locations/d59070-375182P1?pid=P00340900&mcid=42383&medium=link" },
       { title: "Salute to Pearl Harbor Tour", cat: "HISTORY TOUR", rating: "4.7", reviews: "9,131", duration: "5 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$59", oldPrice: "", badge: "", badgeClass: "", bestFor: "A focused half-day Pearl Harbor visit", loved: ["Easy, budget-friendly option", "Covers key historic sites"], watch: ["Early morning start", "Bags not allowed inside"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/aa/49/caption.jpg?w=800&h=600&s=1", link: "https://www.viator.com/tours/Honolulu/Salute-to-Pearl-Harbor-and-USS-Arizona/d59070-6845P16?pid=P00340900&mcid=42383&medium=link" },
@@ -821,71 +885,76 @@
       { title: "Oahu Shark Dive on the North Shore", cat: "WILDLIFE TOUR", rating: "4.8", reviews: "3,285", duration: "1 h 30 m", start: "North Shore", group: "Boat tour", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "", badgeClass: "", bestFor: "Bucket-list North Shore wildlife adventure", loved: ["Unique shark-viewing encounter", "Short 90-minute trip"], watch: ["Open-ocean boat ride", "Bring a towel & dry clothes"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/9e/1f/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Polynesian-Cultural-Center-Luau/d672-3487TICKET?pid=P00340900&mcid=42383&medium=link" }
     ];
 
-    const container = document.getElementById('tours-container');
-    container.innerHTML = tours.map(t => `
-      <article class="ticket-card">
-        <div class="ticket-img-wrap">
-          <img src="${t.img}" alt="${t.title}" loading="lazy">
-          ${t.badge ? `<span class="ticket-ribbon ${t.badgeClass}">${t.badge}</span>` : ''}
-          <span class="ticket-cat">${t.cat}</span>
-        </div>
-
-        <div class="ticket-body">
-          <div class="ticket-rating">
-            <span class="ticket-stars" aria-hidden="true">★★★★★</span>
-            <strong>${t.rating}</strong> (${t.reviews} reviews)
-          </div>
-          <h3 class="ticket-title">${t.title}</h3>
-
-          <div class="ticket-specs">
-            <div>
-              <div class="spec-label">Duration</div>
-              <div class="spec-val">${t.duration}</div>
-            </div>
-            <div>
-              <div class="spec-label">Start</div>
-              <div class="spec-val">${t.start}</div>
-            </div>
-            <div>
-              <div class="spec-label">Group</div>
-              <div class="spec-val">${t.group}</div>
-            </div>
+    function renderTours(list, targetId) {
+      const target = document.getElementById(targetId);
+      target.innerHTML = list.map(t => `
+        <article class="ticket-card">
+          <div class="ticket-img-wrap">
+            <img src="${t.img}" alt="${t.title}" loading="lazy">
+            ${t.badge ? `<span class="ticket-ribbon ${t.badgeClass}">${t.badge}</span>` : ''}
+            <span class="ticket-cat">${t.cat}</span>
           </div>
 
-          <div class="ticket-best-label">Best For</div>
-          <div class="ticket-best-val">${t.bestFor}</div>
+          <div class="ticket-body">
+            <div class="ticket-rating">
+              <span class="ticket-stars" aria-hidden="true">★★★★★</span>
+              <strong>${t.rating}</strong> (${t.reviews} reviews)
+            </div>
+            <h3 class="ticket-title">${t.title}</h3>
 
-          <div class="ticket-proscons">
-            <div class="pc-col">
-              <div class="pc-title">Loved</div>
-              <ul class="pc-list">
-                ${t.loved.map(item => `<li>${item}</li>`).join('')}
-              </ul>
+            <div class="ticket-specs">
+              <div>
+                <div class="spec-label">Duration</div>
+                <div class="spec-val">${t.duration}</div>
+              </div>
+              <div>
+                <div class="spec-label">Start</div>
+                <div class="spec-val">${t.start}</div>
+              </div>
+              <div>
+                <div class="spec-label">Group</div>
+                <div class="spec-val">${t.group}</div>
+              </div>
             </div>
-            <div class="pc-col">
-              <div class="pc-title watch">Watch For</div>
-              <ul class="pc-list">
-                ${t.watch.map(item => `<li>${item}</li>`).join('')}
-              </ul>
+
+            <div class="ticket-best-label">Best For</div>
+            <div class="ticket-best-val">${t.bestFor}</div>
+
+            <div class="ticket-proscons">
+              <div class="pc-col">
+                <div class="pc-title">Loved</div>
+                <ul class="pc-list">
+                  ${t.loved.map(item => `<li>${item}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="pc-col">
+                <div class="pc-title watch">Watch For</div>
+                <ul class="pc-list">
+                  ${t.watch.map(item => `<li>${item}</li>`).join('')}
+                </ul>
+              </div>
             </div>
+
+            <div class="ticket-note">Summary based on recent guest reviews and listing details</div>
           </div>
 
-          <div class="ticket-note">Summary based on recent guest reviews and listing details</div>
-        </div>
+          <div class="ticket-perf"></div>
 
-        <div class="ticket-perf"></div>
-
-        <div class="ticket-footer">
-          <div class="ticket-price-wrap">
-            <div class="ticket-price-line">
-              FROM ${t.oldPrice ? `<del>${t.oldPrice}</del><strong class="sale">${t.price}</strong>` : `<strong>${t.price}</strong>`} per person
+          <div class="ticket-footer">
+            <div class="ticket-price-wrap">
+              <div class="ticket-price-line">
+                FROM ${t.oldPrice ? `<del>${t.oldPrice}</del><strong class="sale">${t.price}</strong>` : `<strong>${t.price}</strong>`} per person
+              </div>
+              <div class="ticket-subnote">${t.cancel ? `${t.cancel} · ` : ''}Live price & availability</div>
             </div>
-            <div class="ticket-subnote">${t.cancel ? `${t.cancel} · ` : ''}Live price & availability</div>
+            <a href="${t.link}" target="_blank" rel="nofollow sponsored" class="ticket-btn">Check availability →</a>
           </div>
-          <a href="${t.link}" target="_blank" rel="nofollow sponsored" class="ticket-btn">Check availability →</a>
-        </div>
-      </article>
-    `).join('');
+        </article>
+      `).join('');
+    }
+
+    renderTours(gygTours, 'gyg-container');
+    renderTours(viatorTours, 'viator-container');
   </script>
 </body>
 </html>
