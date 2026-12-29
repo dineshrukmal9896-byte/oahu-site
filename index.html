@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MW2FL6KP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Things To Do In Oahu Hawaii | Independent Travel Guide & Tours (2027)</title>
   <meta name="description" content="Independent travel guide to the best things to do in Oahu, Hawaii. Compare top-rated snorkeling, Pearl Harbor, North Shore & circle island tours with practical local tips." />
+  <link rel="canonical" href="https://thingstodoinoahuhawaii.com/" />
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preload" as="image" href="oahu-hero-banner.webp" type="image/webp" fetchpriority="high">
 
@@ -27,6 +28,62 @@
   <meta name="twitter:description" content="Plan your Oahu trip with honest comparisons of the top tours — snorkeling, Pearl Harbor, North Shore & island experiences." />
   <meta name="twitter:image" content="https://thingstodoinoahuhawaii.com/oahu-hero-banner.webp" />
 
+  <!-- Structured Data: Organization, WebSite & FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Things To Do In Oahu Hawaii",
+        "url": "https://thingstodoinoahuhawaii.com/"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Things To Do In Oahu Hawaii",
+        "url": "https://thingstodoinoahuhawaii.com/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need a rental car in Oahu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not necessarily. If you stay in Waikiki, most top circle island, Pearl Harbor, and snorkeling tours include hotel pickup or convenient harbor check-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best time of day to snorkel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Morning departures almost always offer calmer ocean swells and clearer underwater visibility before afternoon trade winds pick up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I book Pearl Harbor tours early?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, especially during school holidays and peak summer months. Guided tours help handle logistics and timing for the USS Arizona Memorial visit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this independent guide work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We summarize recent traveler reviews and tour details to help you compare options quickly. When you click Check availability, you see live pricing on the booking partner's site."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg: #f6f3ee;
@@ -39,8 +96,7 @@
       --star: #f5b301;
     }
 
-
-- { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
       scroll-behavior: smooth;
       width: 100%;
@@ -629,6 +685,27 @@
     }
     .ticket-btn:hover { background: var(--accent-hover); }
 
+    /* SEO Planning Tips Grid */
+    .seo-tips-section {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px 44px;
+      border-top: 1px solid #ded7cc;
+    }
+    .seo-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+    .seo-tip-card {
+      background: var(--surface);
+      border: 1.5px solid #222222;
+      padding: 20px;
+    }
+    .seo-tip-card h3 { font-size: 16px; font-weight: 900; margin-bottom: 8px; }
+    .seo-tip-card p { font-size: 13.5px; color: #333333; line-height: 1.55; }
+
     /* Simple FAQ Section */
     .faq-section {
       max-width: 1220px;
@@ -693,7 +770,7 @@
     }
 
     @media (max-width: 1024px) {
-      .tours-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tours-grid, .seo-tips-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .info-inner { grid-template-columns: 1fr 1fr; }
       .info-col:nth-child(3) { grid-column: 1 / -1; border-left: none; padding-left: 0; border-top: 1px solid #e2ddd5; padding-top: 14px; }
     }
@@ -754,7 +831,7 @@
       .faq-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
-      .tours-grid { grid-template-columns: 1fr; }
+      .tours-grid, .seo-tips-grid { grid-template-columns: 1fr; }
       .info-inner { grid-template-columns: 1fr; }
       .info-col + .info-col { border-left: none; padding-left: 0; border-top: 1px solid #e2ddd5; padding-top: 12px; }
       .brand-text strong { font-size: 14px; }
@@ -891,6 +968,26 @@
     <div class="tours-grid" id="viator-container"></div>
   </main>
 
+  <!-- Added SEO Planning Content -->
+  <section class="seo-tips-section" id="oahu-planning">
+    <div class="section-eyebrow">Oahu Trip Planning</div>
+    <h2 style="font-size: clamp(22px, 2.6vw, 28px); font-weight: 900; letter-spacing: -0.02em;">Quick Guide for First-Time Visitors</h2>
+    <div class="seo-tips-grid">
+      <article class="seo-tip-card">
+        <h3>Best Things for First-Timers</h3>
+        <p>Start with Waikiki Beach, a morning Diamond Head hike, and Pearl Harbor. Add one full-day Circle Island tour or Kualoa Ranch excursion to see the North Shore and Windward Coast without driving in peak traffic.</p>
+      </article>
+      <article class="seo-tip-card">
+        <h3>Best Time to Visit Oahu</h3>
+        <p>April–May and September–October generally bring lighter crowds and mild weather. Winter (Nov–Mar) delivers famous giant North Shore waves, while summer usually offers the calmest ocean for snorkeling.</p>
+      </article>
+      <article class="seo-tip-card">
+        <h3>How to Choose the Right Tour</h3>
+        <p>Compare hotel pickup, total duration, and group size. Small-group tours cost more than coach buses, while self-drivers can save time by checking our <a href="oahu-car-rentals.html" style="color:var(--accent);font-weight:700;">Oahu Car Rentals Guide</a>.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- FAQ Section -->
   <section class="faq-section" id="faq">
     <div class="section-eyebrow">Planning FAQ</div>
@@ -1009,7 +1106,7 @@
       { title: "Oahu: The Magical Mystery Show! at Hilton Waikiki Beach Hotel", cat: "EVENING SHOW", rating: "4.9", reviews: "3,750", duration: "2 h", start: "Waikiki hotel", group: "Indoor show", cancel: "Free Cancellation", price: "$109", oldPrice: "", badge: "", badgeClass: "", bestFor: "Couples & families wanting indoor nightlife", loved: ["Walkable in central Waikiki", "Close-up comedy & magic"], watch: ["Limited seats per show", "Evening schedule only"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c4/ee/7d/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/The-Magical-Mystery-Show/d59070-361002P2?pid=P00340900&mcid=42383&medium=link" },
       { title: "Beginner Scuba No Certification/Swimming Needed + Free Videos", cat: "SCUBA DIVING", rating: "4.9", reviews: "3,709", duration: "1 h 30 m", start: "Honolulu area", group: "Guided dive", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "", badgeClass: "", bestFor: "First-time divers with no license", loved: ["No certification required", "Free underwater videos included"], watch: ["No flying right after diving", "Confirm health requirements"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/ae/d8/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/No-Certification-Required-Guided-Scuba-Diving-Tour/d59070-36559P1?pid=P00340900&mcid=42383&medium=link" },
       { title: "Oahu: North Shore Tour with Waimea Waterfall", cat: "NORTH SHORE", rating: "4.9", reviews: "3,691", duration: "8 h", start: "Pickup or meet", group: "Guided tour", cancel: "Free Cancellation", price: "$154", oldPrice: "", badge: "", badgeClass: "", bestFor: "Dedicated North Shore beach & waterfall day", loved: ["Easy day trip from Waikiki", "Includes Waimea Waterfall"], watch: ["Full 8-hour excursion", "Bring swimwear for the falls"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/c3/b3/a5/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Honolulu/North-Shore-Beach-Bus/d59070-33545P1?pid=P00340900&mcid=42383&medium=link" },
-      { title: "Oahu Shark Dive on the North Shore", cat: "WILDLIFE TOUR", rating: "4.8", reviews: "3,285", duration: "1 h 30 m", start: "North Shore", group: "Boat tour", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "", badgeClass: "", bestFor: "Bucket-list North Shore wildlife adventure", loved: ["Unique shark-viewing encounter", "Short 90-minute trip"], watch: ["Open-ocean boat ride", "Bring a towel & dry clothes"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/9e/1f/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/tours/Oahu/Polynesian-Cultural-Center-Luau/d672-3487TICKET?pid=P00340900&mcid=42383&medium=link" }
+      { title: "Oahu Shark Dive on the North Shore", cat: "WILDLIFE TOUR", rating: "4.8", reviews: "3,285", duration: "1 h 30 m", start: "North Shore", group: "Boat tour", cancel: "Free Cancellation", price: "$99", oldPrice: "", badge: "", badgeClass: "", bestFor: "Bucket-list North Shore wildlife adventure", loved: ["Unique shark-viewing encounter", "Short 90-minute trip"], watch: ["Open-ocean boat ride", "Bring a towel & dry clothes"], img: "https://dynamic-media.tacdn.com/media/photo-o/2e/b7/9e/1f/caption.jpg?w=400&h=300&s=1", link: "https://www.viator.com/Oahu/d672-ttd?pid=P00340900&mcid=42383&medium=link&medium_version=selector" }
     ];
 
     function renderTours(list, targetId) {
